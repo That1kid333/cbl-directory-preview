@@ -441,123 +441,128 @@ button { cursor: pointer; font-family: inherit; }
   html { font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
   body { padding-bottom: 80px; overflow-x: hidden; width: 100%; }
   
-  /* Prevent any element from causing horizontal scroll */
-  .site-header, .page-content, .pricing-section, .featured-grid, .pricing-grid, .basic-listings {
-    max-width: 100vw;
-    overflow-x: hidden;
-  }
+  /* Prevent horizontal scroll */
+  *, *::before, *::after { max-width: 100vw; }
 
-  /* Header - compact but visible */
-  .site-header { padding: 12px 16px 0; width: 100%; }
-  .header-inner { padding: 8px 16px 0; max-width: 100%; }
-  .brand-logo img, .brand-logo object { height: 48px; max-width: 200px; object-fit: contain; }
-  .header-subtitle { display: none; }
-  .home-link { font-size: 16px; letter-spacing: 1px; }
-  .home-link .icon-svg { width: 16px; height: 16px; }
-
-  /* Hide desktop tabs, show bottom nav */
+  /* Header - clean and simple */
+  .site-header { padding: 16px; border-bottom: 1px solid var(--border); }
+  .header-inner { padding: 0; }
+  .header-top { align-items: center; }
+  .brand-logo img { height: 40px; }
+  .home-link { font-size: 14px; padding: 8px 12px; background: var(--card); border-radius: 8px; }
   .nav-tabs { display: none !important; }
 
-  /* Page content - proper stacking */
+  /* Page content - clean vertical stack */
   .page-content { 
-    padding: 20px 16px 100px; 
-    display: flex;
-    flex-direction: column;
+    padding: 24px 16px 100px; 
   }
-  .page-content > * { width: 100%; }
   
-  /* Title section */
+  /* Title - simple and clean */
   .page-title-row { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 12px; 
-    margin-bottom: 8px;
+    margin-bottom: 20px;
   }
-  .page-title { font-size: 24px; }
-  .page-subtitle { 
-    margin-bottom: 16px; 
-    display: block;
-    width: 100%;
-  }
-  .btn-outline-gold { align-self: flex-start; }
+  .page-title { font-size: 28px; margin-bottom: 4px; }
+  .page-subtitle { font-size: 14px; margin-bottom: 0; }
+  .btn-outline-gold { display: none; } /* Hide on mobile, use bottom nav */
 
-  /* Search bar - stacked vertically */
+  /* Search bar - simple input only on mobile */
   .search-bar { 
     flex-direction: column; 
     border-radius: 12px;
-    width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
-  .search-bar input, .search-bar select {
-    border-right: none; 
+  .search-bar input {
+    border: none;
     border-bottom: 1px solid var(--border);
-    width: 100%; 
-    padding: 14px 16px; 
+    padding: 16px;
     font-size: 16px;
+    border-radius: 12px 12px 0 0;
   }
-  .search-bar button { padding: 14px; font-size: 15px; border-radius: 0 0 12px 12px; width: 100%; }
+  .search-bar select {
+    display: none; /* Hide dropdowns on mobile - too cluttered */
+  }
+  .search-bar button { 
+    padding: 16px; 
+    font-size: 16px; 
+    border-radius: 0 0 12px 12px;
+    justify-content: center;
+  }
 
-  /* Category pills - horizontal scroll, FULL WIDTH */
+  /* Category pills - clean horizontal scroll */
   .cat-pills { 
     display: flex;
-    overflow-x: auto; 
-    flex-wrap: nowrap; 
-    -webkit-overflow-scrolling: touch; 
     gap: 8px; 
-    padding: 0 0 12px 0;
-    margin: 0 0 20px 0;
-    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    margin-bottom: 24px;
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
   .cat-pills::-webkit-scrollbar { display: none; }
   .cat-pill { 
-    white-space: nowrap; 
-    padding: 10px 16px; 
-    font-size: 13px; 
-    min-height: 40px;
     flex-shrink: 0;
+    padding: 10px 16px; 
+    font-size: 14px;
+    border-radius: 20px;
   }
+  .cat-pill svg { display: none; } /* Hide icons in pills on mobile */
   
-  /* Section labels */
-  .section-label { margin-top: 8px; }
-
-  /* Cards - single column, touch-friendly */
-  .featured-grid { grid-template-columns: 1fr; gap: 16px; width: 100%; }
-  .featured-card { border-radius: 12px; }
-  .featured-card h3 { font-size: 17px; line-height: 1.4; }
-  .featured-card p, .featured-card .listing-meta { font-size: 14px; line-height: 1.5; }
-
-  /* Listings */
-  .basic-listings { width: 100%; }
-  .basic-listing { flex-direction: column; padding: 14px; gap: 10px; }
-  .basic-listing .listing-title { font-size: 15px; }
-  .listing-right { text-align: left; min-width: auto; }
-
-  /* Pricing section */
-  .pricing-section { width: 100%; padding: 24px 0; }
-  .pricing-grid { grid-template-columns: 1fr; gap: 12px; width: 100%; }
-  .pricing-card { padding: 20px 16px; border-radius: 12px; width: 100%; }
-  .pricing-card h3 { font-size: 16px; }
-  .pricing-amount { font-size: 28px; }
-  .pricing-features { text-align: left; }
-  .pricing-features li { font-size: 13px; }
-
-  /* Upgrade banner */
-  .upgrade-banner { flex-wrap: wrap; padding: 16px; border-radius: 12px; gap: 12px; }
-  .upgrade-banner h3 { font-size: 16px; }
-
-  /* Buttons - minimum 44px touch target */
-  .btn, .btn-pricing, .cta-btn, .upgrade-banner a, .post-cta {
-    min-height: 44px; padding: 12px 20px; font-size: 15px; border-radius: 10px;
+  /* Section labels - more spacing */
+  .section-label { 
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 12px;
   }
 
-  /* Images constrained */
+  /* Featured grid - full width cards */
+  .featured-grid { 
+    grid-template-columns: 1fr; 
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .featured-card { border-radius: 16px; }
+  .featured-card h3 { font-size: 18px; }
+
+  /* Basic listings - clean cards */
+  .basic-listings { margin-bottom: 32px; }
+  .basic-listing { 
+    flex-direction: column; 
+    padding: 16px; 
+    gap: 8px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .listing-right { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Pricing section - single column */
+  .pricing-section { 
+    padding: 32px 0;
+    text-align: center;
+  }
+  .pricing-section h2 { font-size: 24px; }
+  .pricing-grid { 
+    grid-template-columns: 1fr; 
+    gap: 16px;
+  }
+  .pricing-card { 
+    padding: 24px 20px; 
+    border-radius: 16px;
+  }
+  .pricing-card h3 { font-size: 18px; }
+  .pricing-amount { font-size: 32px; }
+  .pricing-features { text-align: left; padding-left: 20px; }
+
+  /* Images */
   img { max-width: 100%; height: auto; }
 
-  /* Smooth scrolling */
+  /* Touch targets */
+  a, button { min-height: 44px; }
   * { -webkit-tap-highlight-color: transparent; }
-  a, button { touch-action: manipulation; }
 }
 
 /* Bottom navigation - always visible on mobile */
