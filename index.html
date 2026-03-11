@@ -677,255 +677,35 @@ button { cursor: pointer; font-family: inherit; }
     </button>
   </div>
 
-  <!-- Featured & Premium -->
-  <div class="section-label">
-    <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-    FEATURED & PREMIUM LISTINGS
-  </div>
-  <div class="featured-grid">
-
-    <!-- Card 1: Honda Civic -->
-    <div class="featured-card">
-      <a href="profile.html">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1619682817481-e994891cd1f5?w=600&h=400&fit=crop" alt="Honda Civic">
-          <div class="card-badges">
-            <span class="badge-featured">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#000"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              FEATURED
-            </span>
-            <span class="badge-verified">✓ Verified</span>
-          </div>
-          <div class="card-price">$18,500</div>
-          <div class="card-photos">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            8 photos
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>2019 Honda Civic EX — Low Miles</h3>
-          <div class="card-category">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-            Vehicles • Sedans
-          </div>
-          <div class="card-desc">Only 33k miles. One owner, clean title, no accidents. Sunroof, Apple CarPlay, lane assist...</div>
-          <div class="card-meta">
-            <span>Buckhead, 3.2 mi</span>
-            <span>2h ago</span>
-          </div>
-          <div class="card-footer">
-            <div class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=face" alt=""></div>
-            <span class="name">Marcus T.</span>
-            <span class="badge-member">CBL Member</span>
-            <span class="views">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              342
-            </span>
-          </div>
-        </div>
+  <!-- Listings Container - populated by JS -->
+  <div id="listings-container">
+    <div class="empty-state" id="empty-state">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--text-dim);margin-bottom:16px"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <h3 style="margin-bottom:8px;">No listings yet</h3>
+      <p style="color:var(--text-dim);margin-bottom:20px;">Be the first to post in your area!</p>
+      <a href="post.html" class="btn-outline-gold" style="text-decoration:none;display:inline-flex;">
+        <svg class="icon-svg small" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Post a Listing
       </a>
     </div>
-
-    <!-- Card 2: Loft -->
-    <div class="featured-card">
-      <a href="profile.html">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop" alt="Loft">
-          <div class="card-badges">
-            <span class="badge-featured">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#000"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              FEATURED
-            </span>
-          </div>
-          <div class="card-price">$1,450/mo</div>
-          <div class="card-photos">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            12 photos
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>1BR Loft — West Midtown, Beltline Access</h3>
-          <div class="card-category">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Housing • Apartments
-          </div>
-          <div class="card-desc">Exposed brick, high ceilings, in-unit W/D. Walking distance to restaurants, breweries, and the...</div>
-          <div class="card-meta">
-            <span>West Midtown, 2.7 mi</span>
-            <span>5h ago</span>
-          </div>
-          <div class="card-footer">
-            <div class="avatar" style="background:var(--card);display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
-            </div>
-            <span class="name">ATL Realty Group</span>
-            <span class="badge-partner">CBL Partner</span>
-            <span class="views">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              891
-            </span>
-          </div>
-        </div>
-      </a>
+    
+    <!-- Featured listings will be injected here -->
+    <div id="featured-section" style="display:none;">
+      <div class="section-label">
+        <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        FEATURED & PREMIUM LISTINGS
+      </div>
+      <div class="featured-grid" id="featured-grid"></div>
     </div>
-
-    <!-- Card 3: MacBook -->
-    <div class="featured-card">
-      <a href="profile.html">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop" alt="MacBook Pro">
-          <div class="card-badges">
-            <span class="badge-urgent">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#fff"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              URGENT
-            </span>
-          </div>
-          <div class="card-price">$850</div>
-          <div class="card-photos">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            5 photos
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>MacBook Pro 14" M3 — Like New</h3>
-          <div class="card-category">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Electronics • Laptops
-          </div>
-          <div class="card-desc">512GB, Space Gray. Barely used, still under AppleCare+. Includes original box, charger, an...</div>
-          <div class="card-meta">
-            <span>Midtown, 1.8 mi</span>
-            <span>1h ago</span>
-          </div>
-          <div class="card-footer">
-            <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=48&h=48&fit=crop&crop=face" alt=""></div>
-            <span class="name">Sarah K.</span>
-            <span class="badge-member">CBL Member</span>
-            <span class="views">
-              <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              156
-            </span>
-          </div>
-        </div>
-      </a>
+    
+    <!-- Basic listings will be injected here -->
+    <div id="basic-section" style="display:none;">
+      <div class="basic-label">
+        <svg class="icon-svg small" viewBox="0 0 24 24" style="stroke:var(--text-dim)"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        ALL LISTINGS
+      </div>
+      <div id="basic-grid"></div>
     </div>
-  </div>
-
-  <!-- Basic Listings -->
-  <div class="basic-label">
-    <svg class="icon-svg small" viewBox="0 0 24 24" style="stroke:var(--text-dim)"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-    BASIC LISTINGS (FREE)
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">$200</div>
-    <div class="listing-main">
-      <div class="listing-title">IKEA Malm Dresser — White, 6-Drawer</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Furniture</span> Good condition</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-time">1h ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">$380</div>
-    <div class="listing-main">
-      <div class="listing-title">Trek Road Bike — Carbon Frame, Shimano 105, Size 56cm</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Sports</span> Great condition</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-location">East Atlanta, 3.8 mi</div>
-      <div class="listing-time">3h ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">$165</div>
-    <div class="listing-main">
-      <div class="listing-title">Nike Air Jordan 4 Retro — Size 11, DS New in Box</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Fashion</span> New</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-location">Midtown, 1.2 mi</div>
-      <div class="listing-time">4h ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">FREE</div>
-    <div class="listing-main">
-      <div class="listing-title">IKEA Desk + Office Chair — Must Pick Up by Saturday</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Free Stuff</span> Used - fair</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-location">Grant Park, 4.3 mi</div>
-      <div class="listing-time">6h ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">$250</div>
-    <div class="listing-main">
-      <div class="listing-title">DeWalt Power Tool Set — Drill, Impact Driver, Circular Saw, 5 Pieces</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Tools</span> Good condition</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-location">Smyrna, 8.4 mi</div>
-      <div class="listing-time">9h ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">$50/hr</div>
-    <div class="listing-main">
-      <div class="listing-title">Licensed Handyman — Plumbing, Electrical, Carpentry, Painting</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Services</span> 20+ years exp</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-location">All Atlanta</div>
-      <div class="listing-time">1d ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
-  </div>
-
-  <div class="basic-listing">
-    <div class="listing-price">$120</div>
-    <div class="listing-main">
-      <div class="listing-title">Hawks vs Celtics Tickets (2) — Section 108, Row G, Face Value</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Tickets</span> Mar 1st</span></div>
-    </div>
-    <div class="listing-right">
-      <div class="listing-location">State Farm Arena</div>
-      <div class="listing-time">30m ago</div>
-    </div>
-    <button class="btn-boost">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-      Boost
-    </button>
   </div>
 
   <div class="basic-listing">
@@ -1060,33 +840,52 @@ button { cursor: pointer; font-family: inherit; }
     `);
   }
 
-  // Find the featured listings grid and all listings grid
-  const featuredGrid = document.querySelector('.featured-listing-grid, .basic-listing-grid, [data-listings="featured"]');
-  const allGrid = document.querySelector('[data-listings="all"]');
-
-  // Try to load listings
+  // Load listings from database
   try {
-    const listings = await db.get('directory_listings_public', {
-      select: 'id,title,description,category,price,price_type,city,neighborhood,photos,tier,featured,verified,urgent,created_at',
+    const listings = await db.get('directory_listings', {
+      select: '*',
+      status: 'eq.active',
       order: 'featured.desc,created_at.desc',
       limit: 50,
     });
 
-    if (listings.length === 0) return; // Leave static demo content
+    const emptyState = document.getElementById('empty-state');
+    const featuredSection = document.getElementById('featured-section');
+    const basicSection = document.getElementById('basic-section');
+    const featuredGrid = document.getElementById('featured-grid');
+    const basicGrid = document.getElementById('basic-grid');
 
-    const featured = listings.filter(l => l.featured || l.tier !== 'basic');
-    const basic = listings.filter(l => !l.featured && l.tier === 'basic');
+    if (!listings || listings.length === 0) {
+      // Show empty state
+      emptyState.style.display = 'flex';
+      emptyState.style.flexDirection = 'column';
+      emptyState.style.alignItems = 'center';
+      emptyState.style.justifyContent = 'center';
+      emptyState.style.padding = '60px 20px';
+      emptyState.style.textAlign = 'center';
+      return;
+    }
 
-    if (featuredGrid && featured.length) {
+    // Hide empty state, show listings
+    emptyState.style.display = 'none';
+    
+    const featured = listings.filter(l => l.featured || (l.tier && l.tier !== 'basic'));
+    const basic = listings.filter(l => !l.featured && (!l.tier || l.tier === 'basic'));
+
+    if (featured.length > 0) {
+      featuredSection.style.display = 'block';
       featuredGrid.innerHTML = featured.map(render.listingCard).join('');
     }
-    if (allGrid && basic.length) {
-      allGrid.innerHTML = basic.map(render.listingCard).join('');
+    
+    if (basic.length > 0) {
+      basicSection.style.display = 'block';
+      basicGrid.innerHTML = basic.map(render.listingCard).join('');
     }
 
   } catch (err) {
-    console.warn('Listings not ready yet:', err.message);
-    // Static demo content stays — graceful degradation
+    console.warn('Could not load listings:', err.message);
+    // Show empty state on error
+    document.getElementById('empty-state').style.display = 'flex';
   }
 })();
 </script>

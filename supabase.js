@@ -1,8 +1,9 @@
 // CBL Directory — Supabase Client
 // Shared across all directory pages
 
-const SUPABASE_URL = 'https://kcmygfvxjncjyopvblhx.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjbXlnZnZ4am5janlvcHZibGh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMjE0MzEsImV4cCI6MjA4ODc5NzQzMX0.t5QMbkzSuzpp-_IAbidtsIcdqiikoqwmUKVGY4BOg5Q';
+// CBL-Rides Supabase (shared with app.citybucketlist.com)
+const SUPABASE_URL = 'https://jgbaqzgkdqqvxmqytgsx.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnYmFxemdrZHFxdnhtcXl0Z3N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzExODg5NzksImV4cCI6MjA0Njc2NDk3OX0.XpmQLQy2Mm2vgWg6UourHAapIee3JfuS1Ncz5mt8610';
 
 // Lightweight fetch wrapper — no npm needed for static HTML
 const db = {
