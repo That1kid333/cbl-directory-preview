@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBL Directory — Shopping & Offers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D0922A;--gold-light:#E0A83A;--bg:#000;--card:#111;--border:rgba(255,255,255,0.08);--text:#fff;--text-dim:rgba(255,255,255,0.5);--text-body:rgba(255,255,255,0.7);--green:#22C55E;--urgent:#FF4444;--radius:10px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
+.icon-svg{width:18px;height:18px;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.icon-svg.gold{stroke:var(--gold)}.icon-svg.small{width:14px;height:14px}
+.site-header{background:var(--bg);border-bottom:1px solid var(--border)}.header-inner{max-width:1200px;margin:0 auto;padding:12px 32px 0}.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.brand-logo img{height:140px;width:auto;display:block;margin-left:-6px}.header-right{display:flex;align-items:center;gap:16px}.home-link{font-size:28px;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text);letter-spacing:2px;transition:color .2s}.home-link:hover{color:var(--gold)}
+.nav-tabs{display:flex;gap:0;max-width:1200px;margin:0 auto;padding:0 32px}.nav-tab{padding:12px 20px;font-size:14px;font-weight:500;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:8px}.nav-tab:hover{color:var(--text)}.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}.nav-tab.active img{filter:brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%)}
+.page-content{max-width:1200px;margin:0 auto;padding:32px 32px 60px}
+.page-title{font-size:32px;font-weight:800;margin-bottom:4px}.accent{color:var(--gold)}.page-subtitle{color:var(--text-dim);font-size:14px;margin-bottom:24px}
+.cat-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.cat-pill{background:var(--card);border:1px solid var(--border);color:var(--text-body);padding:8px 14px;border-radius:20px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;transition:all .2s}.cat-pill:hover{border-color:var(--gold);color:var(--text)}.cat-pill.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.section-label{color:var(--gold);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;margin-top:8px}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.shop-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}.shop-card:hover{transform:translateY(-2px);border-color:rgba(208,146,42,0.3)}
+.shop-img{height:180px;overflow:hidden;position:relative}.shop-img img{width:100%;height:100%;object-fit:cover}
+.shop-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:5px;font-size:10px;font-weight:800;text-transform:uppercase}.shop-badge.sale{background:var(--urgent);color:#fff}.shop-badge.new{background:var(--green);color:#fff}.shop-badge.hot{background:var(--gold);color:#000}
+.shop-discount{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:5px;font-size:13px;font-weight:800;color:var(--gold)}
+.shop-body{padding:14px 16px}.shop-body h3{font-size:15px;font-weight:700;margin-bottom:4px}.shop-brand{color:var(--gold);font-size:12px;font-weight:500;margin-bottom:6px}
+.shop-prices{display:flex;align-items:center;gap:8px;margin-bottom:10px}.shop-price{font-size:18px;font-weight:800;color:var(--gold)}.shop-original{font-size:14px;color:var(--text-dim);text-decoration:line-through}
+.shop-desc{color:var(--text-dim);font-size:12px;line-height:1.5;margin-bottom:12px}
+.btn-shop{display:block;width:100%;background:var(--gold);color:#000;padding:10px;border-radius:var(--radius);font-weight:700;font-size:13px;text-align:center;border:none;transition:opacity .2s}.btn-shop:hover{opacity:.9}
+.btn-shop-outline{display:block;width:100%;background:transparent;border:1px solid var(--gold);color:var(--text);padding:10px;border-radius:var(--radius);font-weight:600;font-size:13px;text-align:center;transition:background .2s}.btn-shop-outline:hover{background:rgba(208,146,42,0.1)}
+.coupon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:32px}
+.coupon-card{background:var(--card);border:1px dashed rgba(208,146,42,0.4);border-radius:12px;padding:20px;display:flex;gap:16px;align-items:center;transition:border-color .2s}.coupon-card:hover{border-color:var(--gold)}
+.coupon-code{background:rgba(208,146,42,0.1);border:1px solid rgba(208,146,42,0.2);border-radius:8px;padding:12px 16px;text-align:center;min-width:100px}.coupon-code .code{font-size:16px;font-weight:900;color:var(--gold);letter-spacing:2px}.coupon-code .off{font-size:11px;color:var(--text-dim);margin-top:2px}
+.coupon-info{flex:1}.coupon-info h4{font-size:14px;font-weight:700;margin-bottom:3px}.coupon-info p{color:var(--text-dim);font-size:12px;margin-bottom:6px}.coupon-info .expires{color:var(--text-dim);font-size:11px}
+.btn-copy{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}.btn-copy:hover{border-color:var(--gold)}
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: 70px; }
+  .site-header { padding: 12px 16px 0; }
+  .header-inner { padding: 8px 16px 0; }
+  .brand-logo img, .brand-logo object { height: 72px; }
+  .home-link { font-size: 18px; letter-spacing: 1px; }
+  .nav-tabs { display: none !important; }
+  .page-content { padding: 20px 16px 80px; }
+  .page-content h2 { font-size: 22px; margin-bottom: 12px; }
+  .page-content h3 { font-size: 18px; }
+  .biz-grid, .featured-grid, .deals-grid, .partner-grid, .shopping-grid { grid-template-columns: 1fr; gap: 16px; }
+  .search-bar { flex-direction: column; border-radius: 12px; }
+  .search-bar input, .search-bar select { border-right: none; border-bottom: 1px solid var(--border); min-width: 100%; padding: 14px 16px; font-size: 16px; }
+  .search-bar button { padding: 14px; font-size: 15px; }
+  .cat-pills { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .cat-pills .pill { white-space: nowrap; padding: 10px 16px; font-size: 13px; min-height: 40px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pricing-card { padding: 16px 12px; border-radius: 12px; }
+  .upgrade-banner { flex-wrap: wrap; padding: 16px; border-radius: 12px; gap: 12px; }
+  .ride-banner { flex-wrap: nowrap !important; padding: 14px 16px; border-radius: 12px; gap: 10px; }
+  .ride-banner .icon-svg { width: 24px !important; height: 24px !important; flex-shrink: 0; }
+  .ride-banner-text h4 { font-size: 13px; }
+  .ride-banner-text p { font-size: 11px; line-height: 1.4; }
+  .btn-ride, .btn-ride-banner { padding: 8px 14px; font-size: 11px; flex-shrink: 0; }
+  .btn, .btn-pricing, .cta-btn, .post-cta { min-height: 44px; padding: 12px 20px; font-size: 15px; border-radius: 10px; }
+  * { -webkit-tap-highlight-color: transparent; }
+  a, button { touch-action: manipulation; }
+}
+@media (max-width: 380px) {
+  .page-content { padding: 16px 12px 80px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .brand-logo img { height: 36px; }
+}
+
+/* ===== ADDITIONAL MOBILE FIXES ===== */
+.inline-pricing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+@media (max-width: 768px) {
+  /* Shop grid — single col */
+  .shop-grid { grid-template-columns: 1fr !important; gap: 16px; }
+  /* Coupon grid — single col on mobile */
+  .coupon-grid { grid-template-columns: 1fr !important; }
+  .coupon-card { flex-wrap: wrap; gap: 12px; }
+  .btn-copy { width: 100%; text-align: center; padding: 10px; }
+  /* Inline pricing grid 2-col on mobile */
+  .inline-pricing-grid { grid-template-columns: 1fr 1fr !important; }
+  /* Page title row stack */
+  [style*="display:flex;justify-content:space-between;align-items:flex-start"] { flex-wrap: wrap; gap: 12px; }
+}
+@media (max-width: 380px) {
+  .inline-pricing-grid { grid-template-columns: 1fr !important; }
+}
+
+.mobile-bottom-nav{display:none}
+@media(max-width:768px){
+.mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,17,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.1);z-index:1000;padding:6px 0 env(safe-area-inset-bottom,6px)}
+.bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.45);font-size:10px;font-weight:500;text-decoration:none;padding:6px 4px;min-height:48px;justify-content:center;transition:color 0.2s}
+.bottom-tab.active{color:#D0922A}
+.bottom-tab.active img{filter:brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%)}
+.bottom-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+.bottom-tab img{width:22px;height:22px;object-fit:contain}
+.bottom-tab span{letter-spacing:0.3px}
+.cat-pills{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+.search-bar{flex-direction:column}.search-bar input,.search-bar select{border-right:none;border-bottom:1px solid var(--border);min-width:100%}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+  <div class="header-top">
+    <div class="brand-logo"><img src="cbl-directory-logo.svg" alt="CBL Directory"></div>
+    <div class="header-right"><a href="https://app.citybucketlist.com" class="home-link">HOME <span style="color:var(--gold);font-size:24px;">▶</span></a></div>
+  </div>
+</div>
+<nav class="nav-tabs">
+  <a href="businesses.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> Local Businesses</a>
+  <a href="travel.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Travel Deals</a>
+  <a href="partners.html" class="nav-tab"><img src="handshake.png" alt="" style="width:28px;height:28px;object-fit:contain"> Partners &amp; Affiliates</a>
+  <a href="index.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Local Classifieds</a>
+  <a href="shopping.html" class="nav-tab active"><svg class="icon-svg gold" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Shopping &amp; Offers</a>
+</nav>
+</header>
+
+<div class="page-content">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+    <div><h1 class="page-title">Shopping &amp; <span class="accent">Offers</span></h1></div>
+    <button style="background:transparent;border:1px solid var(--gold);color:#fff;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Post Your Coupon Here</button>
+  </div>
+  <p class="page-subtitle">Exclusive deals on travel gear, insurance, experiences, and gift cards — powered by our AWIN affiliate partners</p>
+  <div class="cat-pills">
+    <button class="cat-pill active">All Deals</button>
+    <button class="cat-pill"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg> Travel Gear</button>
+    <button class="cat-pill"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Insurance</button>
+    <button class="cat-pill"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Experiences</button>
+    <button class="cat-pill"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Gift Cards</button>
+  </div>
+
+  <!-- Coupon Codes -->
+  <div class="section-label">COUPON CODES</div>
+  <div class="coupon-grid">
+    <div class="coupon-card">
+      <div class="coupon-code"><div class="code">CBL15</div><div class="off">15% OFF</div></div>
+      <div class="coupon-info"><h4>Samsonite Luggage</h4><p>15% off all carry-on and checked luggage</p><div class="expires">Expires Mar 31, 2026</div></div>
+      <button class="btn-copy">Copy Code</button>
+    </div>
+    <div class="coupon-card">
+      <div class="coupon-code"><div class="code">TRAVEL20</div><div class="off">20% OFF</div></div>
+      <div class="coupon-info"><h4>Allianz Travel Insurance</h4><p>20% off annual travel insurance plans</p><div class="expires">Expires Apr 15, 2026</div></div>
+      <button class="btn-copy">Copy Code</button>
+    </div>
+    <div class="coupon-card">
+      <div class="coupon-code"><div class="code">EXPLORE10</div><div class="off">$10 OFF</div></div>
+      <div class="coupon-info"><h4>GetYourGuide Experiences</h4><p>$10 off your first booking on tours & activities</p><div class="expires">Expires Mar 20, 2026</div></div>
+      <button class="btn-copy">Copy Code</button>
+    </div>
+    <div class="coupon-card">
+      <div class="coupon-code"><div class="code">AWAY25</div><div class="off">$25 OFF</div></div>
+      <div class="coupon-info"><h4>Away Luggage</h4><p>$25 off orders over $200 — premium carry-ons & sets</p><div class="expires">Expires Apr 30, 2026</div></div>
+      <button class="btn-copy">Copy Code</button>
+    </div>
+  </div>
+
+  <!-- Travel Gear -->
+  <div class="section-label">TRAVEL GEAR</div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop" alt="Luggage"><div class="shop-badge sale">SALE</div><div class="shop-discount">-30%</div></div>
+      <div class="shop-body"><h3>Samsonite Freeform 21" Carry-On</h3><div class="shop-brand">Samsonite • via AWIN</div><div class="shop-prices"><span class="shop-price">$139.99</span><span class="shop-original">$199.99</span></div><div class="shop-desc">Lightweight hardside spinner with TSA lock, expandable, scratch-resistant shell</div><button class="btn-shop">Shop Now</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1622260614153-03223fb72052?w=600&h=400&fit=crop" alt="Backpack"><div class="shop-badge new">NEW</div></div>
+      <div class="shop-body"><h3>Away The Expandable Backpack</h3><div class="shop-brand">Away • via AWIN</div><div class="shop-prices"><span class="shop-price">$175.00</span></div><div class="shop-desc">Water-resistant nylon, padded laptop sleeve, hidden pockets, expands for extra packing space</div><button class="btn-shop">Shop Now</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1501554728187-ce583db33af7?w=600&h=400&fit=crop" alt="Adapter"><div class="shop-badge hot">HOT</div><div class="shop-discount">-20%</div></div>
+      <div class="shop-body"><h3>Universal Travel Adapter Kit</h3><div class="shop-brand">Ceptics • via AWIN</div><div class="shop-prices"><span class="shop-price">$23.99</span><span class="shop-original">$29.99</span></div><div class="shop-desc">Works in 200+ countries, 4 USB ports, USB-C, surge protection, compact design</div><button class="btn-shop">Shop Now</button></div>
+    </div>
+  </div>
+
+  <!-- Insurance -->
+  <div class="section-label">TRAVEL INSURANCE</div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Insurance"><div class="shop-badge hot">POPULAR</div></div>
+      <div class="shop-body"><h3>Allianz Annual Travel Plan</h3><div class="shop-brand">Allianz Travel Insurance</div><div class="shop-prices"><span class="shop-price">From $89/yr</span></div><div class="shop-desc">Trip cancellation, medical coverage, baggage loss, 24/7 hotline, unlimited trips per year</div><button class="btn-shop">Get Quote</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=400&fit=crop" alt="Insurance"><div class="shop-discount">BEST VALUE</div></div>
+      <div class="shop-body"><h3>World Nomads Explorer Plan</h3><div class="shop-brand">World Nomads</div><div class="shop-prices"><span class="shop-price">From $45/trip</span></div><div class="shop-desc">Adventure coverage, extreme sports included, emergency evacuation, gear protection</div><button class="btn-shop">Get Quote</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=600&h=400&fit=crop" alt="Cancel"><div class="shop-badge new">NEW</div></div>
+      <div class="shop-body"><h3>Cancel For Any Reason (CFAR)</h3><div class="shop-brand">Allianz Travel Insurance</div><div class="shop-prices"><span class="shop-price">From $129/trip</span></div><div class="shop-desc">75% reimbursement if you cancel for ANY reason. Maximum flexibility for uncertain plans</div><button class="btn-shop">Get Quote</button></div>
+    </div>
+  </div>
+
+  <!-- Experiences -->
+  <div class="section-label">EXPERIENCES</div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&h=400&fit=crop" alt="Hiking"><div class="shop-badge hot">TOP RATED</div></div>
+      <div class="shop-body"><h3>Atlanta Food Walking Tour</h3><div class="shop-brand">GetYourGuide</div><div class="shop-prices"><span class="shop-price">$69/person</span></div><div class="shop-desc">3-hour guided tour through Atlanta's best food neighborhoods. 6 tastings included.</div><button class="btn-shop-outline">Book Experience</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=400&fit=crop" alt="Spa"><div class="shop-discount">-15%</div></div>
+      <div class="shop-body"><h3>Luxury Spa Day Package</h3><div class="shop-brand">Viator • Atlanta</div><div class="shop-prices"><span class="shop-price">$149</span><span class="shop-original">$175</span></div><div class="shop-desc">Full-day spa access with massage, facial, and lunch at a 5-star Atlanta hotel</div><button class="btn-shop-outline">Book Experience</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop" alt="Event"><div class="shop-badge new">NEW</div></div>
+      <div class="shop-body"><h3>Atlanta Street Art Bike Tour</h3><div class="shop-brand">GetYourGuide</div><div class="shop-prices"><span class="shop-price">$45/person</span></div><div class="shop-desc">Guided bike ride through Atlanta's vibrant street art scene. All equipment provided.</div><button class="btn-shop-outline">Book Experience</button></div>
+    </div>
+  </div>
+
+  <!-- Gift Cards -->
+  <div class="section-label">GIFT CARDS</div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-img" style="height:180px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#000"><img src="cbl-logo-horizontal.jpg" alt="CityBucketList.com" style="width:85%;object-fit:contain"></div>
+      <div class="shop-body"><h3>CBL Ride Credit Gift Card</h3><div class="shop-brand">City Bucket List</div><div class="shop-prices"><span class="shop-price">$25 – $100</span></div><div class="shop-desc">Give the gift of rides. Redeemable for CBL rides, concierge services, and directory perks.</div><button class="btn-shop">Buy Gift Card</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img" style="height:180px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#003580"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Booking.com_logo.svg/1280px-Booking.com_logo.svg.png" alt="Booking.com" style="width:70%;object-fit:contain;filter:brightness(0) invert(1)"></div>
+      <div class="shop-body"><h3>Booking.com Travel Credit</h3><div class="shop-brand">Booking.com</div><div class="shop-prices"><span class="shop-price">$50 – $500</span></div><div class="shop-desc">Hotel and vacation rental credits. Good for any property on Booking.com worldwide.</div><button class="btn-shop">Buy Gift Card</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img" style="height:180px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#FF690F"><div style="font-size:36px;font-weight:900;color:#fff;letter-spacing:3px">KAYAK</div></div>
+      <div class="shop-body"><h3>KAYAK Travel Credit</h3><div class="shop-brand">KAYAK</div><div class="shop-prices"><span class="shop-price">$50 – $500</span></div><div class="shop-desc">Search and book flights, hotels, and car rentals. Compare prices across hundreds of travel sites.</div><button class="btn-shop">Buy Gift Card</button></div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img" style="height:180px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#22C55E"><div style="font-size:28px;font-weight:800;color:#fff;text-align:center">Viator<div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.7);margin-top:4px">EXPERIENCES</div></div></div>
+      <div class="shop-body"><h3>Experience Gift Card</h3><div class="shop-brand">Viator / GetYourGuide</div><div class="shop-prices"><span class="shop-price">$25 – $250</span></div><div class="shop-desc">Tours, activities, and adventures worldwide. The perfect gift for the explorer in your life.</div><button class="btn-shop">Buy Gift Card</button></div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;text-align:center;padding-top:32px;border-top:1px solid rgba(255,255,255,0.08)">
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:4px">Boost Your <span style="color:var(--gold)">Visibility</span></h3>
+    <p style="color:var(--text-dim);font-size:13px;margin-bottom:24px">Free to post — pay to stand out</p>
+    <div class="inline-pricing-grid" style="max-width:900px;margin:0 auto">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Basic</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">Free</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">forever</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Text-only listing<br>30 days active<br>Category placement</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:rgba(255,255,255,0.08);color:#fff;cursor:pointer">Post Free</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Photo Boost</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">$2.99</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">per listing</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Up to 5 photos<br>Photo gallery<br>30 days active</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:var(--gold);color:#000;cursor:pointer">Add Photos</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:20px 14px;text-align:center;position:relative">
+        <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:3px 10px;border-radius:8px;font-size:9px;font-weight:800;text-transform:uppercase;white-space:nowrap">Most Popular</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Featured</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">$4.99</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">per week</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Featured badge<br>Top of results<br>10 photos + views</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:var(--gold);color:#000;cursor:pointer">Go Featured</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Business Pro</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">$29.99</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">per month</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Unlimited listings<br>Partner badge<br>Analytics + priority</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:var(--gold);color:#000;cursor:pointer">Go Pro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="mobile-bottom-nav">
+  <a href="businesses.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Businesses</span></a>
+  <a href="travel.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Travel</span></a>
+  <a href="partners.html" class="bottom-tab"><img src="handshake.png" alt=""><span>Partners</span></a>
+  <a href="index.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Classifieds</span></a>
+  <a href="shopping.html" class="bottom-tab active"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Shopping</span></a>
+</nav>
+</body>
+</html>

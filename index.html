@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --gold: #D4AF37;
-  --gold-dark: #B8941F;
-  --gold-light: #F5D060;
+  --gold: #D0922A;
+  --gold-dark: #D0922A;
+  --gold-light: #E0A83A;
   --bg: #000000;
   --card: #111111;
   --card-hover: #1a1a1a;
@@ -28,64 +28,61 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; back
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; font-family: inherit; }
 
+/* White line icons */
+.icon-svg { width: 18px; height: 18px; stroke: #ffffff; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.icon-svg.gold { stroke: var(--gold); }
+.icon-svg.small { width: 14px; height: 14px; }
+
 /* ===== HEADER ===== */
 .site-header {
   background: var(--bg);
-  padding: 24px 32px 0;
   border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 12px 32px 0;
 }
 .header-top {
   display: flex; justify-content: space-between; align-items: flex-start;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
-.brand-url {
-  font-family: 'Playfair Display', serif;
-  font-style: italic; font-weight: 800;
-  color: var(--gold); font-size: 18px;
-  letter-spacing: 1px;
-}
-.brand-name {
-  font-size: 42px; font-weight: 900;
-  letter-spacing: 2px; line-height: 1;
-  display: flex; align-items: center; gap: 12px;
-}
-.brand-icon {
-  width: 48px; height: 48px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 24px;
+.brand-logo img { height: 140px; width: auto; display: block; margin-left: -6px; }
+.header-right {
+  display: flex; align-items: center; gap: 16px;
 }
 .home-link {
-  font-size: 22px; font-weight: 800;
-  display: flex; align-items: center; gap: 4px;
+  font-size: 28px; font-weight: 900;
+  display: flex; align-items: center; gap: 6px;
   color: var(--text);
+  letter-spacing: 2px;
+  transition: color 0.2s;
 }
-.home-link span { color: var(--gold); }
+.home-link:hover { color: var(--gold); }
+.home-link .icon-svg { width: 24px; height: 24px; stroke: var(--gold); }
 
 /* Nav Tabs */
 .nav-tabs {
-  display: flex; gap: 0; margin-top: 16px;
+  display: flex; gap: 0; margin-top: 0;
+  max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 32px;
 }
+.nav-tabs .nav-tab:first-child { padding-left: 0; }
 .nav-tab {
   padding: 12px 20px;
   font-size: 14px; font-weight: 500;
   color: var(--text-dim);
   border-bottom: 2px solid transparent;
   transition: all 0.2s;
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 8px;
 }
 .nav-tab:hover { color: var(--text); }
+.nav-tab.active img { filter: brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%); }
 .nav-tab.active {
   color: var(--gold);
   border-bottom-color: var(--gold);
 }
-.nav-tab .icon { font-size: 16px; }
 
 /* ===== PAGE CONTENT ===== */
 .page-content { max-width: 1200px; margin: 0 auto; padding: 32px 32px 60px; }
 
-/* Page Title Row */
 .page-title-row {
   display: flex; justify-content: space-between; align-items: flex-start;
   margin-bottom: 8px;
@@ -100,8 +97,9 @@ button { cursor: pointer; font-family: inherit; }
   padding: 10px 20px;
   border-radius: var(--radius);
   font-weight: 600; font-size: 14px;
+  display: flex; align-items: center; gap: 6px;
 }
-.btn-outline-gold:hover { background: rgba(212,175,55,0.1); }
+.btn-outline-gold:hover { background: rgba(208,146,42,0.1); }
 
 /* Search Bar */
 .search-bar {
@@ -129,6 +127,7 @@ button { cursor: pointer; font-family: inherit; }
   border: none;
   padding: 14px 24px;
   font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; gap: 6px;
 }
 .btn-search:hover { background: var(--gold-light); }
 
@@ -144,7 +143,7 @@ button { cursor: pointer; font-family: inherit; }
   padding: 8px 14px;
   border-radius: 20px;
   font-size: 13px; font-weight: 500;
-  display: flex; align-items: center; gap: 5px;
+  display: flex; align-items: center; gap: 6px;
   transition: all 0.2s;
 }
 .cat-pill:hover { border-color: var(--gold); color: var(--text); }
@@ -154,6 +153,8 @@ button { cursor: pointer; font-family: inherit; }
   border-color: var(--gold);
   font-weight: 700;
 }
+.cat-pill .icon-svg { width: 15px; height: 15px; }
+.cat-pill.active .icon-svg { stroke: #000; }
 
 /* Upgrade Banner */
 .upgrade-banner {
@@ -164,19 +165,22 @@ button { cursor: pointer; font-family: inherit; }
   display: flex; align-items: center; gap: 20px;
   margin-bottom: 32px;
 }
-.upgrade-banner .megaphone { font-size: 36px; }
+.upgrade-banner-icon { display: flex; align-items: center; }
+.upgrade-banner-icon .icon-svg { width: 36px; height: 36px; stroke: var(--gold); }
 .upgrade-banner-content { flex: 1; }
 .upgrade-banner h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
 .upgrade-banner p { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; }
 .upgrade-tags { display: flex; gap: 8px; flex-wrap: wrap; }
 .upgrade-tag {
-  background: rgba(212,175,55,0.1);
-  border: 1px solid rgba(212,175,55,0.2);
+  background: rgba(208,146,42,0.1);
+  border: 1px solid rgba(208,146,42,0.2);
   color: var(--gold);
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; gap: 4px;
 }
+.upgrade-tag .icon-svg { width: 12px; height: 12px; stroke: var(--gold); }
 
 /* ===== FEATURED CARDS ===== */
 .section-label {
@@ -185,8 +189,9 @@ button { cursor: pointer; font-family: inherit; }
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 16px;
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 8px;
 }
+.section-label .icon-svg { width: 16px; height: 16px; stroke: var(--gold); }
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -200,16 +205,14 @@ button { cursor: pointer; font-family: inherit; }
   overflow: hidden;
   transition: transform 0.2s, border-color 0.2s;
 }
-.featured-card:hover { transform: translateY(-2px); border-color: rgba(212,175,55,0.3); }
+.featured-card:hover { transform: translateY(-2px); border-color: rgba(208,146,42,0.3); }
 .featured-card a { display: block; }
 .card-image {
   position: relative;
   height: 200px;
   overflow: hidden;
 }
-.card-image img {
-  width: 100%; height: 100%; object-fit: cover;
-}
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
 .card-badges {
   position: absolute; top: 10px; left: 10px;
   display: flex; gap: 6px;
@@ -221,6 +224,7 @@ button { cursor: pointer; font-family: inherit; }
   border-radius: 5px;
   font-size: 10px; font-weight: 800;
   text-transform: uppercase;
+  display: flex; align-items: center; gap: 4px;
 }
 .badge-verified {
   background: var(--green);
@@ -228,6 +232,7 @@ button { cursor: pointer; font-family: inherit; }
   padding: 4px 8px;
   border-radius: 5px;
   font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; gap: 3px;
 }
 .badge-urgent {
   background: var(--urgent);
@@ -236,6 +241,7 @@ button { cursor: pointer; font-family: inherit; }
   border-radius: 5px;
   font-size: 10px; font-weight: 800;
   text-transform: uppercase;
+  display: flex; align-items: center; gap: 4px;
 }
 .card-price {
   position: absolute; bottom: 10px; left: 10px;
@@ -248,6 +254,7 @@ button { cursor: pointer; font-family: inherit; }
   padding: 4px 8px;
   border-radius: 5px;
   font-size: 11px; color: var(--text-body);
+  display: flex; align-items: center; gap: 4px;
 }
 .card-body { padding: 14px 16px; }
 .card-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
@@ -255,6 +262,7 @@ button { cursor: pointer; font-family: inherit; }
   color: var(--gold);
   font-size: 12px; font-weight: 500;
   margin-bottom: 8px;
+  display: flex; align-items: center; gap: 4px;
 }
 .card-desc {
   color: var(--text-dim);
@@ -281,7 +289,7 @@ button { cursor: pointer; font-family: inherit; }
 .card-footer .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .card-footer .name { font-weight: 600; }
 .badge-member {
-  background: rgba(212,175,55,0.15);
+  background: rgba(208,146,42,0.15);
   color: var(--gold);
   padding: 2px 8px;
   border-radius: 4px;
@@ -294,7 +302,7 @@ button { cursor: pointer; font-family: inherit; }
   border-radius: 4px;
   font-size: 10px; font-weight: 700;
 }
-.card-footer .views { margin-left: auto; color: var(--text-dim); }
+.card-footer .views { margin-left: auto; color: var(--text-dim); display: flex; align-items: center; gap: 3px; }
 
 /* ===== RIDE BANNER ===== */
 .ride-banner {
@@ -305,7 +313,7 @@ button { cursor: pointer; font-family: inherit; }
   display: flex; align-items: center; gap: 16px;
   margin-bottom: 32px;
 }
-.ride-icon { font-size: 32px; }
+.ride-banner .icon-svg { width: 32px; height: 32px; stroke: var(--gold); }
 .ride-banner-text { flex: 1; }
 .ride-banner-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
 .ride-banner-text p { font-size: 12px; color: var(--text-dim); }
@@ -318,7 +326,7 @@ button { cursor: pointer; font-family: inherit; }
   font-weight: 600; font-size: 13px;
   white-space: nowrap;
 }
-.btn-ride-banner:hover { background: rgba(212,175,55,0.1); }
+.btn-ride-banner:hover { background: rgba(208,146,42,0.1); }
 
 /* ===== BASIC LISTINGS ===== */
 .basic-label {
@@ -347,25 +355,26 @@ button { cursor: pointer; font-family: inherit; }
 .listing-tags { display: flex; gap: 6px; align-items: center; }
 .listing-tag {
   font-size: 11px; color: var(--text-dim);
-  display: flex; align-items: center; gap: 3px;
+  display: flex; align-items: center; gap: 4px;
 }
-.listing-tag .cat-color { color: var(--gold); font-weight: 600; }
+.listing-tag .cat-color { color: var(--gold); font-weight: 600; display: flex; align-items: center; gap: 3px; }
 .listing-right {
   text-align: right;
   min-width: 140px;
 }
-.listing-location { font-size: 12px; color: var(--text-dim); margin-bottom: 2px; }
+.listing-location { font-size: 12px; color: var(--text-dim); margin-bottom: 2px; display: flex; align-items: center; gap: 3px; justify-content: flex-end; }
 .listing-time { font-size: 11px; color: var(--text-dim); }
 .btn-boost {
-  background: rgba(212,175,55,0.1);
-  border: 1px solid rgba(212,175,55,0.2);
+  background: rgba(208,146,42,0.1);
+  border: 1px solid rgba(208,146,42,0.2);
   color: var(--gold);
   padding: 6px 14px;
   border-radius: 6px;
   font-size: 12px; font-weight: 600;
   white-space: nowrap;
+  display: flex; align-items: center; gap: 4px;
 }
-.btn-boost:hover { background: rgba(212,175,55,0.2); }
+.btn-boost:hover { background: rgba(208,146,42,0.2); }
 
 /* ===== PRICING TIERS ===== */
 .pricing-section {
@@ -398,7 +407,8 @@ button { cursor: pointer; font-family: inherit; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.pricing-icon { font-size: 28px; margin-bottom: 12px; }
+.pricing-icon { margin-bottom: 12px; display: flex; justify-content: center; }
+.pricing-icon .icon-svg { width: 32px; height: 32px; stroke: var(--gold); }
 .pricing-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
 .pricing-amount { font-size: 32px; font-weight: 900; color: var(--gold); }
 .pricing-freq { font-size: 12px; color: var(--text-dim); margin-bottom: 20px; }
@@ -423,14 +433,121 @@ button { cursor: pointer; font-family: inherit; }
 .btn-pricing:hover { opacity: 0.9; }
 
 /* ===== RESPONSIVE ===== */
+/* ===== MOBILE RESPONSIVE ===== */
 @media (max-width: 768px) {
-  .brand-name { font-size: 28px; }
-  .nav-tabs { overflow-x: auto; }
-  .featured-grid { grid-template-columns: 1fr; }
-  .pricing-grid { grid-template-columns: 1fr 1fr; }
-  .search-bar { flex-wrap: wrap; }
-  .search-bar input { min-width: 100%; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: 70px; }
+
+  /* Header - compact but visible */
+  .site-header { padding: 12px 16px 0; }
+  .header-inner { padding: 8px 16px 0; }
+  .brand-logo img, .brand-logo object { height: 72px; }
+  .header-subtitle { display: none; }
+  .home-link { font-size: 18px; letter-spacing: 1px; }
+  .home-link .icon-svg { width: 18px; height: 18px; }
+
+  /* Hide desktop tabs, show bottom nav */
+  .nav-tabs { display: none !important; }
+
+  /* Page content - generous padding for readability */
+  .page-content { padding: 20px 16px 80px; }
+  .page-content h2 { font-size: 22px; margin-bottom: 12px; }
+  .page-content h3 { font-size: 18px; }
+
+  /* Cards - single column, touch-friendly */
+  .featured-grid { grid-template-columns: 1fr; gap: 16px; }
+  .featured-card { border-radius: 12px; }
+  .featured-card h3 { font-size: 17px; line-height: 1.4; }
+  .featured-card p, .featured-card .listing-meta { font-size: 14px; line-height: 1.5; }
+
+  /* Search bar - stacked vertically */
+  .search-bar { flex-direction: column; border-radius: 12px; }
+  .search-bar input, .search-bar select {
+    border-right: none; border-bottom: 1px solid var(--border);
+    min-width: 100%; padding: 14px 16px; font-size: 16px;
+  }
+  .search-bar button { padding: 14px; font-size: 15px; border-radius: 0 0 12px 12px; }
+
+  /* Category pills - horizontal scroll */
+  .cat-pills { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; gap: 8px; padding-bottom: 4px; }
+  .cat-pills .pill { white-space: nowrap; padding: 10px 16px; font-size: 13px; min-height: 40px; }
+
+  /* Listings */
+  .basic-listing { flex-wrap: wrap; padding: 14px; gap: 10px; }
+  .basic-listing .listing-title { font-size: 15px; }
+
+  /* Pricing grid */
+  .pricing-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pricing-card { padding: 16px 12px; border-radius: 12px; }
+  .pricing-card h4 { font-size: 14px; }
+  .pricing-card .price { font-size: 20px; }
+
+  /* Upgrade banner */
+  .upgrade-banner { flex-wrap: wrap; padding: 16px; border-radius: 12px; gap: 12px; }
+  .upgrade-banner h3 { font-size: 16px; }
+  /* Ride banner — stay horizontal on mobile */
+  .ride-banner { flex-wrap: nowrap !important; padding: 14px 16px; border-radius: 12px; gap: 10px; }
+  .ride-banner .icon-svg { width: 24px !important; height: 24px !important; flex-shrink: 0; }
+  .ride-banner-text h4 { font-size: 13px; }
+  .ride-banner-text p { font-size: 11px; line-height: 1.4; }
+  .btn-ride-banner { padding: 8px 14px; font-size: 11px; flex-shrink: 0; }
+
+  /* Buttons - minimum 44px touch target */
+  .btn, .btn-pricing, .cta-btn, .upgrade-banner a, .post-cta {
+    min-height: 44px; padding: 12px 20px; font-size: 15px; border-radius: 10px;
+  }
+
+  /* Smooth scrolling */
+  * { -webkit-tap-highlight-color: transparent; }
+  a, button { touch-action: manipulation; }
+}
+
+/* Bottom navigation - always visible on mobile */
+.mobile-bottom-nav { display: none; }
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    z-index: 1000; padding: 6px 0 env(safe-area-inset-bottom, 6px);
+  }
+  .bottom-tab {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: rgba(255,255,255,0.45); font-size: 10px; font-weight: 500;
+    text-decoration: none; padding: 6px 4px; min-height: 48px; justify-content: center;
+    transition: color 0.2s;
+  }
+  .bottom-tab.active { color: #D0922A; }
+  .bottom-tab.active img { filter: brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%); }
+  .bottom-tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .bottom-tab img { width: 22px; height: 22px; object-fit: contain; }
+  .bottom-tab span { letter-spacing: 0.3px; }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .page-content { padding: 16px 12px 80px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .bottom-tab { font-size: 9px; }
+  .brand-logo img { height: 36px; }
+}
+
+/* ===== ADDITIONAL MOBILE FIXES ===== */
+@media (max-width: 768px) {
+  /* Page title row — stack vertically so Post button doesn't squish */
+  .page-title-row { flex-direction: column; gap: 12px; }
+  .page-title-row .btn-outline-gold { align-self: flex-start; }
+
+  /* Basic listings — stack on mobile */
   .basic-listing { flex-wrap: wrap; }
+  .listing-right { min-width: auto; text-align: left; }
+  .listing-right .listing-location { justify-content: flex-start; }
+
+  /* Pricing grid on index */
+  .pricing-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Upgrade banner icon shrink */
+  .upgrade-banner-icon .icon-svg { width: 28px !important; height: 28px !important; }
 }
 </style>
 </head>
@@ -438,22 +555,38 @@ button { cursor: pointer; font-family: inherit; }
 
 <!-- ===== HEADER ===== -->
 <header class="site-header">
+<div class="header-inner">
   <div class="header-top">
-    <div>
-      <div class="brand-url">CITYBUCKETLIST.COM</div>
-      <div class="brand-name">
-        CBL DIRECTORY.
-        <div class="brand-icon">📋</div>
-      </div>
+    <div class="brand-logo">
+      <img src="cbl-directory-logo.svg" alt="CBL Directory" height="64">
     </div>
-    <a href="https://app.citybucketlist.com" class="home-link">HOME <span>▶</span></a>
+    <div class="header-right">
+      <a href="https://app.citybucketlist.com" class="home-link">
+        HOME <span style="color:var(--gold);font-size:24px;">▶</span>
+      </a>
+    </div>
   </div>
+</div>
   <nav class="nav-tabs">
-    <a href="#" class="nav-tab"><span class="icon">📍</span> Local Businesses</a>
-    <a href="#" class="nav-tab"><span class="icon">✈️</span> Travel Deals</a>
-    <a href="#" class="nav-tab"><span class="icon">🤝</span> Partners & Affiliates</a>
-    <a href="#" class="nav-tab active"><span class="icon">📍</span> Local Classifieds</a>
-    <a href="#" class="nav-tab"><span class="icon">🛍️</span> Shopping & Offers</a>
+    <a href="businesses.html" class="nav-tab">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Local Businesses
+    </a>
+    <a href="travel.html" class="nav-tab">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+      Travel Deals
+    </a>
+    <a href="partners.html" class="nav-tab">
+      <img src="handshake.png" alt="" style="width:28px;height:28px;object-fit:contain"> Partners &amp; Affiliates
+    </a>
+    <a href="index.html" class="nav-tab active">
+      <svg class="icon-svg gold" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Local Classifieds
+    </a>
+    <a href="shopping.html" class="nav-tab">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Shopping & Offers
+    </a>
   </nav>
 </header>
 
@@ -465,49 +598,66 @@ button { cursor: pointer; font-family: inherit; }
     <div>
       <h1 class="page-title">Local <span class="accent">Classifieds</span></h1>
     </div>
-    <button class="btn-outline-gold">+ Post a Listing</button>
+    <a href="post.html" class="btn-outline-gold" style="text-decoration:none">
+      <svg class="icon-svg small" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Post a Listing
+    </button>
   </div>
-  <p class="page-subtitle">Buy sell, and trade with your local community — powered by CBL</p>
+  <p class="page-subtitle">Buy, sell, and trade with your local community — powered by CBL</p>
 
   <!-- Search Bar -->
   <div class="search-bar">
     <input type="text" placeholder="What are you looking for?">
     <select><option>All Categories</option></select>
     <select><option>Atlanta, GA</option></select>
-    <button class="btn-search">Search</button>
+    <button class="btn-search">
+      <svg class="icon-svg small" style="stroke:#000" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Search
+    </button>
   </div>
 
-  <!-- Category Pills -->
+  <!-- Category Pills (white line icons) -->
   <div class="cat-pills">
     <button class="cat-pill active">All</button>
-    <button class="cat-pill">🚗 Vehicles</button>
-    <button class="cat-pill">💻 Electronics</button>
-    <button class="cat-pill">🪑 Furniture</button>
-    <button class="cat-pill">🔧 Services</button>
-    <button class="cat-pill">💼 Jobs</button>
-    <button class="cat-pill">🏠 Housing</button>
-    <button class="cat-pill">🎫 Tickets</button>
-    <button class="cat-pill">🆓 Free</button>
-  </div>
-
-  <!-- Upgrade Banner -->
-  <div class="upgrade-banner">
-    <div class="megaphone">📣</div>
-    <div class="upgrade-banner-content">
-      <h4>Get More Eyes on Your Listing</h4>
-      <p>Upgraded listings get up to 10x more views than basic text ads</p>
-      <div class="upgrade-tags">
-        <span class="upgrade-tag">📷 Add Photos $2.99</span>
-        <span class="upgrade-tag">⭐ Featured $4.99/wk</span>
-        <span class="upgrade-tag">🔥 Urgent $1.99</span>
-        <span class="upgrade-tag">📌 Bump $0.99</span>
-      </div>
-    </div>
-    <button class="btn-outline-gold">Upgrade a Listing</button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      Vehicles
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Electronics
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><path d="M4 7h16"/><path d="M6 3h12a2 2 0 012 2v0H4v0a2 2 0 012-2z"/></svg>
+      Furniture
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      Services
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      Jobs
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Housing
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 9a3 3 0 013-3h14a3 3 0 013 3"/><path d="M2 9v6a3 3 0 003 3h0"/><path d="M22 9v6a3 3 0 01-3 3h0"/><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+      Tickets
+    </button>
+    <button class="cat-pill">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Free
+    </button>
   </div>
 
   <!-- Featured & Premium -->
-  <div class="section-label">⭐ FEATURED & PREMIUM LISTINGS</div>
+  <div class="section-label">
+    <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    FEATURED & PREMIUM LISTINGS
+  </div>
   <div class="featured-grid">
 
     <!-- Card 1: Honda Civic -->
@@ -516,25 +666,37 @@ button { cursor: pointer; font-family: inherit; }
         <div class="card-image">
           <img src="https://images.unsplash.com/photo-1619682817481-e994891cd1f5?w=600&h=400&fit=crop" alt="Honda Civic">
           <div class="card-badges">
-            <span class="badge-featured">FEATURED</span>
+            <span class="badge-featured">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#000"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              FEATURED
+            </span>
             <span class="badge-verified">✓ Verified</span>
           </div>
           <div class="card-price">$18,500</div>
-          <div class="card-photos">📷 8 photos</div>
+          <div class="card-photos">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            8 photos
+          </div>
         </div>
         <div class="card-body">
           <h3>2019 Honda Civic EX — Low Miles</h3>
-          <div class="card-category">🚗 Vehicles • Sedans</div>
+          <div class="card-category">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            Vehicles • Sedans
+          </div>
           <div class="card-desc">Only 33k miles. One owner, clean title, no accidents. Sunroof, Apple CarPlay, lane assist...</div>
           <div class="card-meta">
-            <span>📍 Buckhead, 3.2 mi</span>
+            <span>Buckhead, 3.2 mi</span>
             <span>2h ago</span>
           </div>
           <div class="card-footer">
             <div class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=face" alt=""></div>
             <span class="name">Marcus T.</span>
             <span class="badge-member">CBL Member</span>
-            <span class="views">👁 342</span>
+            <span class="views">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              342
+            </span>
           </div>
         </div>
       </a>
@@ -546,24 +708,38 @@ button { cursor: pointer; font-family: inherit; }
         <div class="card-image">
           <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop" alt="Loft">
           <div class="card-badges">
-            <span class="badge-featured">FEATURED</span>
+            <span class="badge-featured">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#000"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              FEATURED
+            </span>
           </div>
           <div class="card-price">$1,450/mo</div>
-          <div class="card-photos">📷 12 photos</div>
+          <div class="card-photos">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            12 photos
+          </div>
         </div>
         <div class="card-body">
           <h3>1BR Loft — West Midtown, Beltline Access</h3>
-          <div class="card-category">🏠 Housing • Apartments</div>
+          <div class="card-category">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Housing • Apartments
+          </div>
           <div class="card-desc">Exposed brick, high ceilings, in-unit W/D. Walking distance to restaurants, breweries, and the...</div>
           <div class="card-meta">
-            <span>📍 West Midtown, 2.7 mi</span>
+            <span>West Midtown, 2.7 mi</span>
             <span>5h ago</span>
           </div>
           <div class="card-footer">
-            <div class="avatar" style="background:var(--card);display:flex;align-items:center;justify-content:center;font-size:12px;">🏢</div>
+            <div class="avatar" style="background:var(--card);display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            </div>
             <span class="name">ATL Realty Group</span>
             <span class="badge-partner">CBL Partner</span>
-            <span class="views">👁 891</span>
+            <span class="views">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              891
+            </span>
           </div>
         </div>
       </a>
@@ -575,144 +751,183 @@ button { cursor: pointer; font-family: inherit; }
         <div class="card-image">
           <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop" alt="MacBook Pro">
           <div class="card-badges">
-            <span class="badge-urgent">🔥 URGENT</span>
+            <span class="badge-urgent">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#fff"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              URGENT
+            </span>
           </div>
           <div class="card-price">$850</div>
-          <div class="card-photos">📷 5 photos</div>
+          <div class="card-photos">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            5 photos
+          </div>
         </div>
         <div class="card-body">
           <h3>MacBook Pro 14" M3 — Like New</h3>
-          <div class="card-category">💻 Electronics • Laptops</div>
+          <div class="card-category">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Electronics • Laptops
+          </div>
           <div class="card-desc">512GB, Space Gray. Barely used, still under AppleCare+. Includes original box, charger, an...</div>
           <div class="card-meta">
-            <span>📍 Midtown, 1.8 mi</span>
+            <span>Midtown, 1.8 mi</span>
             <span>1h ago</span>
           </div>
           <div class="card-footer">
             <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=48&h=48&fit=crop&crop=face" alt=""></div>
             <span class="name">Sarah K.</span>
             <span class="badge-member">CBL Member</span>
-            <span class="views">👁 156</span>
+            <span class="views">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              156
+            </span>
           </div>
         </div>
       </a>
     </div>
   </div>
 
-  <!-- Ride Banner -->
-  <div class="ride-banner">
-    <div class="ride-icon">🚗</div>
-    <div class="ride-banner-text">
-      <h4>Need a ride to pick up your purchase?</h4>
-      <p>Book a CBL ride — safe, tracked meetups for classified transactions</p>
-    </div>
-    <button class="btn-ride-banner">Book a Pickup Ride</button>
-  </div>
-
   <!-- Basic Listings -->
-  <div class="basic-label">■ BASIC LISTINGS (FREE)</div>
+  <div class="basic-label">
+    <svg class="icon-svg small" viewBox="0 0 24 24" style="stroke:var(--text-dim)"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    BASIC LISTINGS (FREE)
+  </div>
 
   <div class="basic-listing">
     <div class="listing-price">$200</div>
     <div class="listing-main">
       <div class="listing-title">IKEA Malm Dresser — White, 6-Drawer</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">🪑 Furniture</span> Good condition</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Furniture</span> Good condition</span></div>
     </div>
     <div class="listing-right">
       <div class="listing-time">1h ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">$380</div>
     <div class="listing-main">
       <div class="listing-title">Trek Road Bike — Carbon Frame, Shimano 105, Size 56cm</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">⚽ Sports</span> Great condition</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Sports</span> Great condition</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 East Atlanta, 3.8 mi</div>
+      <div class="listing-location">East Atlanta, 3.8 mi</div>
       <div class="listing-time">3h ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">$165</div>
     <div class="listing-main">
       <div class="listing-title">Nike Air Jordan 4 Retro — Size 11, DS New in Box</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">👗 Fashion</span> New</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Fashion</span> New</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 Midtown, 1.2 mi</div>
+      <div class="listing-location">Midtown, 1.2 mi</div>
       <div class="listing-time">4h ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">FREE</div>
     <div class="listing-main">
       <div class="listing-title">IKEA Desk + Office Chair — Must Pick Up by Saturday</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">🆓 Free Stuff</span> Used - fair</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Free Stuff</span> Used - fair</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 Grant Park, 4.3 mi</div>
+      <div class="listing-location">Grant Park, 4.3 mi</div>
       <div class="listing-time">6h ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">$250</div>
     <div class="listing-main">
       <div class="listing-title">DeWalt Power Tool Set — Drill, Impact Driver, Circular Saw, 5 Pieces</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">🔧 Tools</span> Good condition</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Tools</span> Good condition</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 Smyrna, 8.4 mi</div>
+      <div class="listing-location">Smyrna, 8.4 mi</div>
       <div class="listing-time">9h ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">$50/hr</div>
     <div class="listing-main">
       <div class="listing-title">Licensed Handyman — Plumbing, Electrical, Carpentry, Painting</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">🔧 Services</span> 20+ years exp</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Services</span> 20+ years exp</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 All Atlanta</div>
+      <div class="listing-location">All Atlanta</div>
       <div class="listing-time">1d ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">$120</div>
     <div class="listing-main">
       <div class="listing-title">Hawks vs Celtics Tickets (2) — Section 108, Row G, Face Value</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">🎫 Tickets</span> Mar 1st</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Tickets</span> Mar 1st</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 State Farm Arena</div>
+      <div class="listing-location">State Farm Arena</div>
       <div class="listing-time">30m ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
   </div>
 
   <div class="basic-listing">
     <div class="listing-price">$22-28/hr</div>
     <div class="listing-main">
       <div class="listing-title">Bartender Wanted — Upscale Cocktail Bar in Buckhead, Nights & Weekends</div>
-      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">💼 Jobs</span> Full-time</span></div>
+      <div class="listing-tags"><span class="listing-tag"><span class="cat-color">Jobs</span> Full-time</span></div>
     </div>
     <div class="listing-right">
-      <div class="listing-location">📍 Buckhead, 6.1 mi</div>
+      <div class="listing-location">Buckhead, 6.1 mi</div>
       <div class="listing-time">5h ago</div>
     </div>
-    <button class="btn-boost">📊 Boost</button>
+    <button class="btn-boost">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+      Boost
+    </button>
+  </div>
+
+  <!-- Ride Banner -->
+  <div class="ride-banner">
+    <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold);flex-shrink:0"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    <div class="ride-banner-text">
+      <h4>Need a ride to pick up your purchase?</h4>
+      <p>Book a CBL ride — safe, tracked meetups for classified transactions</p>
+    </div>
+    <button class="btn-ride-banner">Book a Pickup Ride</button>
   </div>
 
   <!-- Pricing Section -->
@@ -722,7 +937,9 @@ button { cursor: pointer; font-family: inherit; }
 
     <div class="pricing-grid">
       <div class="pricing-card">
-        <div class="pricing-icon">📄</div>
+        <div class="pricing-icon">
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
         <h3>Basic</h3>
         <div class="pricing-amount">Free</div>
         <div class="pricing-freq">forever</div>
@@ -738,7 +955,9 @@ button { cursor: pointer; font-family: inherit; }
       </div>
 
       <div class="pricing-card">
-        <div class="pricing-icon">📷</div>
+        <div class="pricing-icon">
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
         <h3>Photo Boost</h3>
         <div class="pricing-amount">$2.99</div>
         <div class="pricing-freq">per listing</div>
@@ -755,7 +974,9 @@ button { cursor: pointer; font-family: inherit; }
 
       <div class="pricing-card popular">
         <div class="popular-badge">MOST POPULAR</div>
-        <div class="pricing-icon">⭐</div>
+        <div class="pricing-icon">
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
         <h3>Featured</h3>
         <div class="pricing-amount">$4.99</div>
         <div class="pricing-freq">per week</div>
@@ -771,7 +992,9 @@ button { cursor: pointer; font-family: inherit; }
       </div>
 
       <div class="pricing-card">
-        <div class="pricing-icon">🏆</div>
+        <div class="pricing-icon">
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </div>
         <h3>Business Pro</h3>
         <div class="pricing-amount">$29.99</div>
         <div class="pricing-freq">per month</div>
@@ -790,5 +1013,58 @@ button { cursor: pointer; font-family: inherit; }
 
 </div>
 
+
+<nav class="mobile-bottom-nav">
+  <a href="businesses.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Businesses</span></a>
+  <a href="travel.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Travel</span></a>
+  <a href="partners.html" class="bottom-tab"><img src="handshake.png" alt=""><span>Partners</span></a>
+  <a href="index.html" class="bottom-tab active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Classifieds</span></a>
+  <a href="shopping.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Shopping</span></a>
+</nav>
+
+<script src="supabase.js"></script>
+<script>
+(async () => {
+  // Auth header nav
+  const headerRight = document.querySelector('.header-right');
+  if (headerRight && auth.isLoggedIn()) {
+    const user = auth.getUser();
+    const email = user?.email?.split('@')[0] || 'Account';
+    headerRight.insertAdjacentHTML('afterbegin', `
+      <span style="color:var(--text-dim);font-size:13px;">👤 ${email}</span>
+      <button onclick="auth.signOut()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;">Sign Out</button>
+    `);
+  }
+
+  // Find the featured listings grid and all listings grid
+  const featuredGrid = document.querySelector('.featured-listing-grid, .basic-listing-grid, [data-listings="featured"]');
+  const allGrid = document.querySelector('[data-listings="all"]');
+
+  // Try to load listings
+  try {
+    const listings = await db.get('directory_listings_public', {
+      select: 'id,title,description,category,price,price_type,city,neighborhood,photos,tier,featured,verified,urgent,created_at',
+      order: 'featured.desc,created_at.desc',
+      limit: 50,
+    });
+
+    if (listings.length === 0) return; // Leave static demo content
+
+    const featured = listings.filter(l => l.featured || l.tier !== 'basic');
+    const basic = listings.filter(l => !l.featured && l.tier === 'basic');
+
+    if (featuredGrid && featured.length) {
+      featuredGrid.innerHTML = featured.map(render.listingCard).join('');
+    }
+    if (allGrid && basic.length) {
+      allGrid.innerHTML = basic.map(render.listingCard).join('');
+    }
+
+  } catch (err) {
+    console.warn('Listings not ready yet:', err.message);
+    // Static demo content stays — graceful degradation
+  }
+})();
+</script>
 </body>
 </html>

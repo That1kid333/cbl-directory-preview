@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBL Directory — Travel Deals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D0922A;--gold-light:#E0A83A;--bg:#000;--card:#111;--border:rgba(255,255,255,0.08);--text:#fff;--text-dim:rgba(255,255,255,0.5);--text-body:rgba(255,255,255,0.7);--green:#22C55E;--radius:10px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
+.icon-svg{width:18px;height:18px;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.icon-svg.gold{stroke:var(--gold)}.icon-svg.small{width:14px;height:14px}
+.site-header{background:var(--bg);border-bottom:1px solid var(--border)}.header-inner{max-width:1200px;margin:0 auto;padding:12px 32px 0}.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.brand-logo img{height:140px;width:auto;display:block;margin-left:-6px}.header-right{display:flex;align-items:center;gap:16px}.home-link{font-size:28px;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text);letter-spacing:2px;transition:color .2s}.home-link:hover{color:var(--gold)}
+.nav-tabs{display:flex;gap:0;max-width:1200px;margin:0 auto;padding:0 32px}.nav-tab{padding:12px 20px;font-size:14px;font-weight:500;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:8px}.nav-tab:hover{color:var(--text)}.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}.nav-tab.active img{filter:brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%)}
+.page-content{max-width:1200px;margin:0 auto;padding:32px 32px 60px}
+.page-title{font-size:32px;font-weight:800;margin-bottom:4px}.accent{color:var(--gold)}.page-subtitle{color:var(--text-dim);font-size:14px;margin-bottom:32px}
+.section-label{color:var(--gold);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.partner-logos{display:flex;gap:24px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.partner-logo{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 24px;font-size:18px;font-weight:800;letter-spacing:1px;color:var(--text);transition:border-color .2s}.partner-logo:hover{border-color:var(--gold)}
+.partner-logo.kayak{color:#FF690F;font-style:italic}.partner-logo.aviasales{color:#00B2D6}.partner-logo.booking{color:#003580}.partner-logo.hotellook{color:#D93E1C}.partner-logo.rentalcars{color:#FFC107}
+.deals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.deal-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}.deal-card:hover{transform:translateY(-2px);border-color:rgba(208,146,42,0.3)}
+.deal-img{height:160px;overflow:hidden;position:relative}.deal-img img{width:100%;height:100%;object-fit:cover}
+.deal-price{position:absolute;bottom:10px;right:10px;background:var(--gold);color:#000;padding:6px 14px;border-radius:6px;font-size:18px;font-weight:900}
+.deal-body{padding:14px 16px}.deal-body h3{font-size:15px;font-weight:700;margin-bottom:4px}.deal-route{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:6px}.deal-meta{color:var(--text-dim);font-size:12px;margin-bottom:12px}
+.btn-deal{display:block;width:100%;background:transparent;border:1px solid var(--gold);color:var(--text);padding:10px;border-radius:var(--radius);font-weight:600;font-size:13px;text-align:center;transition:background .2s}.btn-deal:hover{background:rgba(208,146,42,0.1)}
+.hotel-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}.hotel-card:hover{transform:translateY(-2px);border-color:rgba(208,146,42,0.3)}
+.hotel-img{height:160px;overflow:hidden;position:relative}.hotel-img img{width:100%;height:100%;object-fit:cover}
+.hotel-price{position:absolute;bottom:10px;right:10px;background:var(--green);color:#fff;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:800}
+.hotel-body{padding:14px 16px}.hotel-body h3{font-size:15px;font-weight:700;margin-bottom:4px}.hotel-stars{color:var(--gold);font-size:12px;margin-bottom:6px}.hotel-loc{color:var(--text-dim);font-size:12px;margin-bottom:12px}
+.rental-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.rental-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:border-color .2s}.rental-card:hover{border-color:rgba(208,146,42,0.3)}
+.rental-card h4{font-size:14px;font-weight:700;margin-bottom:4px}.rental-type{color:var(--text-dim);font-size:12px;margin-bottom:8px}.rental-price{color:var(--gold);font-size:22px;font-weight:900;margin-bottom:4px}.rental-per{color:var(--text-dim);font-size:11px;margin-bottom:12px}
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: 70px; }
+  .site-header { padding: 12px 16px 0; }
+  .header-inner { padding: 8px 16px 0; }
+  .brand-logo img, .brand-logo object { height: 72px; }
+  .home-link { font-size: 18px; letter-spacing: 1px; }
+  .nav-tabs { display: none !important; }
+  .page-content { padding: 20px 16px 80px; }
+  .page-content h2 { font-size: 22px; margin-bottom: 12px; }
+  .page-content h3 { font-size: 18px; }
+  .biz-grid, .featured-grid, .deals-grid, .partner-grid, .shopping-grid { grid-template-columns: 1fr; gap: 16px; }
+  .search-bar { flex-direction: column; border-radius: 12px; }
+  .search-bar input, .search-bar select { border-right: none; border-bottom: 1px solid var(--border); min-width: 100%; padding: 14px 16px; font-size: 16px; }
+  .search-bar button { padding: 14px; font-size: 15px; }
+  .cat-pills { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .cat-pills .pill { white-space: nowrap; padding: 10px 16px; font-size: 13px; min-height: 40px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pricing-card { padding: 16px 12px; border-radius: 12px; }
+  .upgrade-banner { flex-wrap: wrap; padding: 16px; border-radius: 12px; gap: 12px; }
+  .ride-banner { flex-wrap: nowrap !important; padding: 14px 16px; border-radius: 12px; gap: 10px; }
+  .ride-banner .icon-svg { width: 24px !important; height: 24px !important; flex-shrink: 0; }
+  .ride-banner-text h4 { font-size: 13px; }
+  .ride-banner-text p { font-size: 11px; line-height: 1.4; }
+  .btn-ride, .btn-ride-banner { padding: 8px 14px; font-size: 11px; flex-shrink: 0; }
+  .btn, .btn-pricing, .cta-btn, .post-cta { min-height: 44px; padding: 12px 20px; font-size: 15px; border-radius: 10px; }
+  * { -webkit-tap-highlight-color: transparent; }
+  a, button { touch-action: manipulation; }
+}
+@media (max-width: 380px) {
+  .page-content { padding: 16px 12px 80px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .brand-logo img { height: 36px; }
+}
+
+/* ===== ADDITIONAL MOBILE FIXES ===== */
+.inline-pricing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+@media (max-width: 768px) {
+  /* Rental grid — 2 cols on mobile */
+  .rental-grid { grid-template-columns: 1fr 1fr !important; gap: 12px; }
+  /* Inline pricing grid 2-col on mobile */
+  .inline-pricing-grid { grid-template-columns: 1fr 1fr !important; }
+  /* Page title row stack */
+  [style*="display:flex;justify-content:space-between;align-items:flex-start"] { flex-wrap: wrap; gap: 12px; }
+  /* Partner logos wrap tighter */
+  .partner-logos { gap: 10px; }
+  .partner-logo { padding: 8px 14px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .rental-grid { grid-template-columns: 1fr !important; }
+  .inline-pricing-grid { grid-template-columns: 1fr !important; }
+}
+
+.mobile-bottom-nav{display:none}
+@media(max-width:768px){
+.mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,17,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.1);z-index:1000;padding:6px 0 env(safe-area-inset-bottom,6px)}
+.bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.45);font-size:10px;font-weight:500;text-decoration:none;padding:6px 4px;min-height:48px;justify-content:center;transition:color 0.2s}
+.bottom-tab.active{color:#D0922A}
+.bottom-tab.active img{filter:brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%)}
+.bottom-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+.bottom-tab img{width:22px;height:22px;object-fit:contain}
+.bottom-tab span{letter-spacing:0.3px}
+.cat-pills{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+.search-bar{flex-direction:column}.search-bar input,.search-bar select{border-right:none;border-bottom:1px solid var(--border);min-width:100%}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+  <div class="header-top">
+    <div class="brand-logo"><img src="cbl-directory-logo.svg" alt="CBL Directory"></div>
+    <div class="header-right"><a href="https://app.citybucketlist.com" class="home-link">HOME <span style="color:var(--gold);font-size:24px;">▶</span></a></div>
+  </div>
+</div>
+<nav class="nav-tabs">
+  <a href="businesses.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> Local Businesses</a>
+  <a href="travel.html" class="nav-tab active"><svg class="icon-svg gold" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Travel Deals</a>
+  <a href="partners.html" class="nav-tab"><img src="handshake.png" alt="" style="width:28px;height:28px;object-fit:contain"> Partners &amp; Affiliates</a>
+  <a href="index.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Local Classifieds</a>
+  <a href="shopping.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Shopping &amp; Offers</a>
+</nav>
+</header>
+
+<div class="page-content">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+    <div><h1 class="page-title">Travel <span class="accent">Deals</span></h1></div>
+    <button style="background:transparent;border:1px solid var(--gold);color:#fff;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Post Your Deal</button>
+  </div>
+  <p class="page-subtitle">Exclusive flight, hotel, and car rental deals from our affiliate partners — book through CBL and save</p>
+  <!-- FLIGHTS -->
+  <div class="section-label"><svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> FLIGHT DEALS FROM ATLANTA</div>
+  <div class="partner-logos">
+    <div class="partner-logo kayak">KAYAK</div>
+    <div class="partner-logo aviasales">Aviasales</div>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <div class="deal-img"><img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=600&h=300&fit=crop" alt="Miami"><div class="deal-price">$89</div></div>
+      <div class="deal-body"><div class="deal-route">ATL → MIA</div><h3>Atlanta to Miami</h3><div class="deal-meta">Round trip • Mar 15–19 • Nonstop</div><a href="https://tp.media/click?shmarker=504181&campaign_id=flights&trs=273618" class="btn-deal" target="_blank">Search Flights</a></div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-img"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&h=300&fit=crop" alt="NYC"><div class="deal-price">$129</div></div>
+      <div class="deal-body"><div class="deal-route">ATL → JFK</div><h3>Atlanta to New York</h3><div class="deal-meta">Round trip • Mar 22–26 • 1 stop</div><a href="https://tp.media/click?shmarker=504181&campaign_id=flights&trs=273618" class="btn-deal" target="_blank">Search Flights</a></div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-img"><img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=600&h=300&fit=crop" alt="LA"><div class="deal-price">$149</div></div>
+      <div class="deal-body"><div class="deal-route">ATL → LAX</div><h3>Atlanta to Los Angeles</h3><div class="deal-meta">Round trip • Apr 5–10 • Nonstop</div><a href="https://tp.media/click?shmarker=504181&campaign_id=flights&trs=273618" class="btn-deal" target="_blank">Search Flights</a></div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=300&fit=crop" alt="Chicago"><div class="deal-price">$99</div></div>
+      <div class="deal-body"><div class="deal-route">ATL → ORD</div><h3>Atlanta to Chicago</h3><div class="deal-meta">Round trip • Mar 28–31 • Nonstop</div><a href="https://tp.media/click?shmarker=504181&campaign_id=flights&trs=273618" class="btn-deal" target="_blank">Search Flights</a></div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-img"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&h=300&fit=crop" alt="Cancun"><div class="deal-price">$199</div></div>
+      <div class="deal-body"><div class="deal-route">ATL → CUN</div><h3>Atlanta to Cancún</h3><div class="deal-meta">Round trip • Apr 12–19 • Nonstop</div><a href="https://tp.media/click?shmarker=504181&campaign_id=flights&trs=273618" class="btn-deal" target="_blank">Search Flights</a></div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-img"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&h=300&fit=crop" alt="San Juan"><div class="deal-price">$169</div></div>
+      <div class="deal-body"><div class="deal-route">ATL → SJU</div><h3>Atlanta to San Juan</h3><div class="deal-meta">Round trip • Apr 1–7 • Nonstop</div><a href="https://tp.media/click?shmarker=504181&campaign_id=flights&trs=273618" class="btn-deal" target="_blank">Search Flights</a></div>
+    </div>
+  </div>
+
+  <!-- HOTELS -->
+  <div class="section-label"><svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><path d="M3 21h18"/><path d="M3 7v1a3 3 0 006 0V7"/><path d="M15 7v1a3 3 0 006 0V7"/><path d="M3 7h18"/><path d="M21 7v14"/><path d="M3 7v14"/></svg> HOTEL DEALS</div>
+  <div class="partner-logos">
+    <div class="partner-logo booking">Booking.com</div>
+    <div class="partner-logo hotellook">Hotellook</div>
+  </div>
+  <div class="deals-grid">
+    <div class="hotel-card">
+      <div class="hotel-img"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=300&fit=crop" alt="Hotel"><div class="hotel-price">From $79/night</div></div>
+      <div class="hotel-body"><h3>The Georgian Terrace</h3><div class="hotel-stars">★★★★ • 4.6 rating</div><div class="hotel-loc">Midtown Atlanta • 0.5 mi from Fox Theatre</div><a href="https://tp.media/click?shmarker=504181&campaign_id=hotels&trs=273618" class="btn-deal" target="_blank">View Deal</a></div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-img"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&h=300&fit=crop" alt="Hotel"><div class="hotel-price">From $109/night</div></div>
+      <div class="hotel-body"><h3>W Atlanta - Buckhead</h3><div class="hotel-stars">★★★★★ • 4.8 rating</div><div class="hotel-loc">Buckhead • Rooftop pool & lounge</div><a href="https://tp.media/click?shmarker=504181&campaign_id=hotels&trs=273618" class="btn-deal" target="_blank">View Deal</a></div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-img"><img src="https://images.unsplash.com/photo-1590490360182-c33d37739b83?w=600&h=300&fit=crop" alt="Hotel"><div class="hotel-price">From $59/night</div></div>
+      <div class="hotel-body"><h3>Aloft Atlanta Downtown</h3><div class="hotel-stars">★★★★ • 4.3 rating</div><div class="hotel-loc">Downtown • Walk to attractions</div><a href="https://tp.media/click?shmarker=504181&campaign_id=hotels&trs=273618" class="btn-deal" target="_blank">View Deal</a></div>
+    </div>
+  </div>
+
+  <!-- CAR RENTALS -->
+  <div class="section-label"><svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> CAR RENTALS</div>
+  <div class="partner-logos">
+    <div class="partner-logo rentalcars">Rentalcars.com</div>
+  </div>
+  <div class="rental-grid">
+    <div class="rental-card"><h4>Economy</h4><div class="rental-type">Toyota Corolla or similar</div><div class="rental-price">$29</div><div class="rental-per">per day</div><a href="https://tp.media/click?shmarker=504181&campaign_id=cars&trs=273618" class="btn-deal" target="_blank">Book Now</a></div>
+    <div class="rental-card"><h4>Midsize SUV</h4><div class="rental-type">Ford Escape or similar</div><div class="rental-price">$45</div><div class="rental-per">per day</div><a href="https://tp.media/click?shmarker=504181&campaign_id=cars&trs=273618" class="btn-deal" target="_blank">Book Now</a></div>
+    <div class="rental-card"><h4>Full-Size</h4><div class="rental-type">Chevy Malibu or similar</div><div class="rental-price">$39</div><div class="rental-per">per day</div><a href="https://tp.media/click?shmarker=504181&campaign_id=cars&trs=273618" class="btn-deal" target="_blank">Book Now</a></div>
+    <div class="rental-card"><h4>Premium</h4><div class="rental-type">BMW 3 Series or similar</div><div class="rental-price">$69</div><div class="rental-per">per day</div><a href="https://tp.media/click?shmarker=504181&campaign_id=cars&trs=273618" class="btn-deal" target="_blank">Book Now</a></div>
+  </div>
+
+  <div style="margin-top:48px;text-align:center;padding-top:32px;border-top:1px solid rgba(255,255,255,0.08)">
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:4px">Boost Your <span style="color:var(--gold)">Visibility</span></h3>
+    <p style="color:var(--text-dim);font-size:13px;margin-bottom:24px">Free to post — pay to stand out</p>
+    <div class="inline-pricing-grid" style="max-width:900px;margin:0 auto">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Basic</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">Free</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">forever</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Text-only listing<br>30 days active<br>Category placement</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:rgba(255,255,255,0.08);color:#fff;cursor:pointer">Post Free</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Photo Boost</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">$2.99</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">per listing</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Up to 5 photos<br>Photo gallery<br>30 days active</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:var(--gold);color:#000;cursor:pointer">Add Photos</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:20px 14px;text-align:center;position:relative">
+        <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:3px 10px;border-radius:8px;font-size:9px;font-weight:800;text-transform:uppercase;white-space:nowrap">Most Popular</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Featured</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">$4.99</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">per week</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Featured badge<br>Top of results<br>10 photos + views</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:var(--gold);color:#000;cursor:pointer">Go Featured</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Business Pro</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">$29.99</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px">per month</div>
+        <div style="font-size:12px;color:var(--text-body);line-height:1.8">Unlimited listings<br>Partner badge<br>Analytics + priority</div>
+        <button style="margin-top:14px;width:100%;padding:10px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:var(--gold);color:#000;cursor:pointer">Go Pro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="mobile-bottom-nav">
+  <a href="businesses.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Businesses</span></a>
+  <a href="travel.html" class="bottom-tab active"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Travel</span></a>
+  <a href="partners.html" class="bottom-tab"><img src="handshake.png" alt=""><span>Partners</span></a>
+  <a href="index.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Classifieds</span></a>
+  <a href="shopping.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Shopping</span></a>
+</nav>
+</body>
+</html>
