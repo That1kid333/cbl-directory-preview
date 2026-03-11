@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#D0922A;--gold-light:#E0A83A;--bg:#000;--card:#111;--border:rgba(255,255,255,0.08);--text:#fff;--text-dim:rgba(255,255,255,0.5);--text-body:rgba(255,255,255,0.7);--green:#22C55E;--urgent:#FF4444;--radius:10px}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
+*{margin:0;padding:0;box-sizing:border-box}html{overflow-x:hidden}body{overflow-x:hidden;max-width:100vw;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
 .icon-svg{width:18px;height:18px;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.icon-svg.gold{stroke:var(--gold)}.icon-svg.small{width:14px;height:14px}
 .site-header{background:var(--bg);border-bottom:1px solid var(--border)}.header-inner{max-width:1200px;margin:0 auto;padding:12px 32px 0}.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.brand-logo img{height:140px;width:auto;display:block;margin-left:-6px}.header-right{display:flex;align-items:center;gap:16px}.home-link{font-size:28px;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text);letter-spacing:2px;transition:color .2s}.home-link:hover{color:var(--gold)}
 .nav-tabs{display:flex;gap:0;max-width:1200px;margin:0 auto;padding:0 32px}.nav-tab{padding:12px 20px;font-size:14px;font-weight:500;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:8px}.nav-tab:hover{color:var(--text)}.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}.nav-tab.active img{filter:brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%)}
@@ -35,6 +35,8 @@
 .btn-copy{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}.btn-copy:hover{border-color:var(--gold)}
 /* ===== MOBILE RESPONSIVE ===== */
 @media (max-width: 768px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  .site-header, .page-content, .partner-section, .partner-grid, .how-grid, .revenue-grid, .cta-section { max-width: 100vw; overflow-x: hidden; }
   html { font-size: 16px; -webkit-text-size-adjust: 100%; }
   body { padding-bottom: 70px; }
   .site-header { padding: 12px 16px 0; }
@@ -72,6 +74,8 @@
 /* ===== ADDITIONAL MOBILE FIXES ===== */
 .inline-pricing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
 @media (max-width: 768px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  .site-header, .page-content, .partner-section, .partner-grid, .how-grid, .revenue-grid, .cta-section { max-width: 100vw; overflow-x: hidden; }
   /* Shop grid — single col */
   .shop-grid { grid-template-columns: 1fr !important; gap: 16px; }
   /* Coupon grid — single col on mobile */
