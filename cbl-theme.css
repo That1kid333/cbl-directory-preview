@@ -64,45 +64,53 @@ img { max-width: 100%; }
 }
 
 /* ──────────────────────────────────────────────
-   HEADER
+   HEADER  (matches citybucketlist.com Layout.tsx)
 ────────────────────────────────────────────── */
 .site-header {
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: #000;
   position: sticky; top: 0; z-index: 100;
 }
 .header-inner {
-  max-width: 1200px; margin: 0 auto;
-  padding: 14px 32px 0;
+  max-width: 1280px; margin: 0 auto;
+  padding: 16px 24px;
 }
 .header-top {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 0;
 }
-.brand-logo a { display: flex; align-items: center; gap: 10px; }
-.brand-logo img { height: 52px; width: auto; display: block; }
-.brand-logo-text {
+
+/* Logo: app icon + wordmark — mirrors marketing site */
+.brand-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.brand-logo img {
+  height: 48px; width: 48px;
+  border-radius: 10px; display: block; flex-shrink: 0;
+}
+.brand-wordmark {
+  display: flex; flex-direction: column; gap: 1px;
+}
+.brand-name {
   font-family: var(--font); font-weight: 900;
-  font-size: 22px; letter-spacing: .05em; text-transform: uppercase;
-  line-height: 1;
+  font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; line-height: 1;
 }
-.brand-logo-text .gold { color: var(--gold); }
-.brand-logo-sub {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--text-dim); margin-top: 2px;
+.brand-sub {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(255,255,255,.35);
 }
+
+/* Right-side nav (mirrors marketing site nav style) */
 .header-right {
-  display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 24px;
 }
-.home-link {
-  font-family: var(--font); font-size: 13px; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase;
-  color: var(--text-dim); display: flex; align-items: center; gap: 6px;
-  border: 1px solid var(--border); padding: 8px 16px; border-radius: var(--radius-pill);
-  transition: color .2s, border-color .2s;
+.header-nav-link {
+  font-family: var(--font); font-size: 13px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255,255,255,.75); transition: color .2s;
 }
-.home-link:hover { color: var(--gold); border-color: rgba(201,151,66,.4); }
-.home-link svg { stroke: var(--gold); }
+.header-nav-link:hover { color: #FDB913; }
+.header-nav-link.active { color: #FDB913; }
 
 /* ── Eyebrow dot ── */
 .header-eyebrow {
@@ -118,8 +126,8 @@ img { max-width: 100%; }
 /* ── Nav Tabs ── */
 .nav-tabs {
   display: flex; gap: 0; margin-top: 4px;
-  max-width: 1200px; margin-left: auto; margin-right: auto;
-  padding: 0 32px;
+  max-width: 1280px; margin-left: auto; margin-right: auto;
+  padding: 0 24px;
   border-bottom: 1px solid var(--border);
 }
 .nav-tabs .nav-tab:first-child { padding-left: 0; }
@@ -138,8 +146,8 @@ img { max-width: 100%; }
    PAGE LAYOUT
 ────────────────────────────────────────────── */
 .page-content {
-  max-width: 1200px; margin: 0 auto;
-  padding: 36px 32px 80px;
+  max-width: 1280px; margin: 0 auto;
+  padding: 36px 24px 80px;
 }
 
 /* ── Page header ── */
@@ -530,11 +538,12 @@ img { max-width: 100%; }
   body { padding-bottom: 80px; }
 
   /* Header */
-  .header-inner { padding: 10px 16px 0; }
-  .brand-logo img { height: 40px; }
-  .brand-logo-text { font-size: 17px; }
-  .brand-logo-sub { display: none; }
-  .home-link { font-size: 12px; padding: 7px 13px; }
+  .header-inner { padding: 12px 16px; }
+  .brand-logo img { height: 36px; width: 36px; }
+  .brand-name { font-size: 13px; }
+  .brand-sub { display: none; }
+  .header-right { gap: 16px; }
+  .header-nav-link { font-size: 12px; }
   .nav-tabs { display: none !important; }
 
   /* Page */
