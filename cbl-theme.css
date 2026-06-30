@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* ── Fonts ── */
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Playfair+Display:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ── Tokens ── */
 :root {
@@ -20,7 +20,7 @@
   --urgent:     #FF4444;
   --green:      #22C55E;
   --font:       'Source Sans 3', 'myriad-pro', sans-serif;
-  --mono:       ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono:       'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --italic:     'Playfair Display', serif;
   --radius-card: 18px 0 18px 0;
   --radius-sm:   8px;
