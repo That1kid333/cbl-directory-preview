@@ -3,105 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBL Directory — Business Profile</title>
 <link rel="icon" type="image/png" href="/CBL-192.png">
 <link rel="apple-touch-icon" href="/CBL-512.png">
-<title>CBL Directory — Business Profile</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cbl-theme.css">
 <style>
-:root{--gold:#D0922A;--bg:#000;--card:#111;--border:rgba(255,255,255,0.08);--text:#fff;--text-dim:rgba(255,255,255,0.5);--text-body:rgba(255,255,255,0.7);--radius:10px}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:hidden;max-width:100vw}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
-.icon-svg{width:18px;height:18px;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.icon-svg.gold{stroke:var(--gold)}
-.site-header{background:var(--bg);border-bottom:1px solid var(--border)}.header-inner{max-width:1200px;margin:0 auto;padding:12px 32px 0}.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.brand-logo img{height:140px;width:auto;display:block;margin-left:-6px}.home-link{font-size:28px;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text);letter-spacing:2px;transition:color .2s}.home-link:hover{color:var(--gold)}
-.nav-tabs{display:flex;gap:0;max-width:1200px;margin:0 auto;padding:0 32px}.nav-tab{padding:12px 20px;font-size:14px;font-weight:500;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:8px}.nav-tab:hover{color:var(--text)}.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
-.page-content{max-width:1200px;margin:0 auto;padding:32px 32px 60px}
-.profile-header{text-align:center;padding:40px 0}
-.profile-logo{width:120px;height:120px;border-radius:16px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;overflow:hidden}
-.profile-logo img{width:100%;height:100%;object-fit:cover}
-.profile-name{font-size:28px;font-weight:800;margin-bottom:8px}
-.profile-category{color:var(--gold);font-size:14px;margin-bottom:16px}
-.profile-address{color:var(--text-dim);font-size:14px;margin-bottom:20px}
-.profile-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
-.badge{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
-.badge-partner{background:var(--gold);color:#000}
-.badge-verified{background:rgba(34,197,94,0.2);color:#22C55E}
-.profile-description{color:var(--text-body);font-size:15px;line-height:1.7;max-width:700px;margin:0 auto 32px}
-.profile-contact{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn-contact{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius);font-weight:600;font-size:14px;border:1px solid var(--border);background:var(--card);color:var(--text)}
-.btn-contact:hover{border-color:var(--gold)}
-.btn-primary{background:var(--gold);color:#000;border-color:var(--gold)}
-.empty-state{text-align:center;padding:60px 20px}
-.empty-state h3{margin-bottom:8px}
-.empty-state p{color:var(--text-dim);margin-bottom:20px}
-@media(max-width:768px){
-  body{padding-bottom:80px}
-  .site-header{padding:12px 16px 0}.header-inner{padding:8px 16px 0}.brand-logo img{height:56px}.home-link{font-size:16px}
-  .nav-tabs{display:none!important}
-  .page-content{padding:24px 16px 100px}
-  .profile-header{padding:24px 0}
-  .profile-logo{width:80px;height:80px}
-  .profile-name{font-size:22px}
-  .profile-contact{flex-direction:column;align-items:center}
+/* ── Profile page (page-specific) ── */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text-dim); font-size: 14px; margin-bottom: 32px;
+  transition: color .2s;
 }
-.mobile-bottom-nav{display:none}
-@media(max-width:768px){
-  .mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,17,0.95);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.1);z-index:1000;padding:6px 0 env(safe-area-inset-bottom,6px)}
-  .bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.45);font-size:10px;font-weight:500;text-decoration:none;padding:6px 4px;min-height:48px;justify-content:center}
-  .bottom-tab.active{color:#D0922A}
-  .bottom-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
-  .bottom-tab img{width:22px;height:22px;object-fit:contain}
+.back-link:hover { color: var(--text); }
+
+.profile-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 40px 44px;
+  display: flex; gap: 32px; align-items: flex-start;
+  margin-bottom: 32px;
+}
+.profile-logo {
+  width: 100px; height: 100px; border-radius: 14px;
+  background: #0A0A0A; border: 1px solid var(--border);
+  flex-shrink: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.profile-logo img { width: 100%; height: 100%; object-fit: cover; }
+.profile-info { flex: 1; }
+.profile-name {
+  font-family: var(--font); font-weight: 900;
+  font-size: clamp(26px, 3.5vw, 40px);
+  line-height: .95; letter-spacing: -.01em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.profile-category { color: var(--gold); font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.profile-address { color: var(--text-dim); font-size: 14px; margin-bottom: 16px; }
+.profile-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.badge { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-cbl-partner { background: var(--gold); color: #000; }
+.badge-verified-biz { background: rgba(34,197,94,.15); color: var(--green); border: 1px solid rgba(34,197,94,.3); }
+.profile-description { color: var(--text-body); font-size: 15px; line-height: 1.7; max-width: 72ch; }
+.profile-contact {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;
+}
+.btn-contact {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: var(--radius-pill);
+  font-family: var(--font); font-weight: 700; font-size: 13px;
+  letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid var(--border); background: rgba(255,255,255,.06);
+  color: var(--text); transition: border-color .2s, background .2s;
+}
+.btn-contact:hover { border-color: var(--gold); }
+.btn-contact.primary { background: var(--gold); color: #000; border-color: var(--gold); }
+.btn-contact.primary:hover { background: var(--gold-light); }
+
+@media (max-width: 768px) {
+  .profile-hero { flex-direction: column; padding: 24px 20px; gap: 20px; }
+  .profile-logo { width: 72px; height: 72px; }
+  .profile-contact { flex-direction: column; }
+  .btn-contact { justify-content: center; }
 }
 </style>
 </head>
 <body>
+
+<!-- ===== HEADER ===== -->
 <header class="site-header">
 <div class="header-inner">
   <div class="header-top">
-    <div class="brand-logo"><img src="cbl-directory-logo.svg" alt="CBL Directory"></div>
-    <div class="header-right"><a href="https://app.citybucketlist.com" class="home-link">HOME <span style="color:var(--gold);font-size:24px;">▶</span></a></div>
+    <a href="https://citybucketlist.com" class="brand-logo">
+      <img src="cbl-logo-horizontal.jpg" alt="City Bucket List">
+      <div>
+        <div class="brand-logo-text"><span class="gold">Directory</span></div>
+        <div class="brand-logo-sub">citybucketlist.com</div>
+      </div>
+    </a>
+    <div class="header-right">
+      <a href="https://citybucketlist.com" class="home-link">
+        <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Main Site
+      </a>
+    </div>
   </div>
 </div>
 <nav class="nav-tabs">
-  <a href="businesses.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> Local Businesses</a>
-  <a href="travel.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Travel Deals</a>
-  <a href="partners.html" class="nav-tab"><img src="handshake.png" alt="" style="width:28px;height:28px;object-fit:contain"> Partners</a>
-  <a href="index.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Classifieds</a>
-  <a href="shopping.html" class="nav-tab"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Shopping</a>
+  <a href="businesses.html" class="nav-tab active">
+    <svg class="icon-svg gold" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Local Businesses
+  </a>
+  <a href="index.html" class="nav-tab">
+    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Classifieds
+  </a>
+  <a href="post.html" class="nav-tab">
+    <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Post a Listing
+  </a>
 </nav>
 </header>
 
+<!-- ===== PAGE CONTENT ===== -->
 <div class="page-content">
+
+  <a href="businesses.html" class="back-link">
+    <svg class="icon-svg" viewBox="0 0 24 24" style="width:16px;height:16px"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Businesses
+  </a>
+
   <div id="profile-container">
-    <div class="empty-state" id="empty-state">
-      <svg viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--text-dim);margin-bottom:16px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <svg viewBox="0 0 24 24" style="width:48px;height:48px;margin-bottom:16px">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
       <h3>Business not found</h3>
-      <p>This business profile doesn't exist or has been removed.</p>
-      <a href="businesses.html" style="color:var(--gold)">← Back to Businesses</a>
+      <p>This profile doesn't exist or has been removed.</p>
+      <a href="businesses.html" class="btn-outline-gold" style="margin-top:8px;">Back to Businesses</a>
     </div>
-    
+
+    <!-- Skeleton while loading -->
+    <div id="profile-skeleton">
+      <div class="profile-hero" style="gap:24px;">
+        <div style="width:100px;height:100px;border-radius:14px;" class="skeleton-bar"></div>
+        <div style="flex:1;">
+          <div class="skeleton-bar" style="height:36px;width:55%;margin-bottom:12px;"></div>
+          <div class="skeleton-bar" style="height:14px;width:30%;margin-bottom:8px;"></div>
+          <div class="skeleton-bar" style="height:12px;width:40%;margin-bottom:24px;"></div>
+          <div class="skeleton-bar" style="height:15px;width:90%;margin-bottom:8px;"></div>
+          <div class="skeleton-bar" style="height:15px;width:70%;"></div>
+        </div>
+      </div>
+    </div>
+
     <div id="profile-content" style="display:none;">
-      <div class="profile-header">
+      <div class="profile-hero">
         <div class="profile-logo" id="profile-logo"></div>
-        <h1 class="profile-name" id="profile-name"></h1>
-        <div class="profile-category" id="profile-category"></div>
-        <div class="profile-address" id="profile-address"></div>
-        <div class="profile-badges" id="profile-badges"></div>
-        <p class="profile-description" id="profile-description"></p>
-        <div class="profile-contact" id="profile-contact"></div>
+        <div class="profile-info">
+          <div class="page-eyebrow" id="profile-eyebrow"></div>
+          <h1 class="profile-name" id="profile-name"></h1>
+          <div class="profile-category" id="profile-category"></div>
+          <div class="profile-address" id="profile-address"></div>
+          <div class="profile-badges" id="profile-badges"></div>
+          <p class="profile-description" id="profile-description"></p>
+          <div class="profile-contact" id="profile-contact"></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- ===== MOBILE BOTTOM NAV ===== -->
 <nav class="mobile-bottom-nav">
-  <a href="businesses.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Businesses</span></a>
-  <a href="travel.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Travel</span></a>
-  <a href="partners.html" class="bottom-tab"><img src="handshake.png" alt=""><span>Partners</span></a>
-  <a href="index.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Classifieds</span></a>
-  <a href="shopping.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Shopping</span></a>
+  <a href="businesses.html" class="bottom-tab active">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span class="bottom-label">Businesses</span>
+  </a>
+  <a href="index.html" class="bottom-tab">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span class="bottom-label">Classifieds</span>
+  </a>
+  <a href="post.html" class="bottom-tab">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span class="bottom-label">Post</span>
+  </a>
 </nav>
 
 <script src="supabase.js"></script>
@@ -109,8 +175,9 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
 (async () => {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
-  
+
   if (!id) {
+    document.getElementById('profile-skeleton').style.display = 'none';
     document.getElementById('empty-state').style.display = 'block';
     return;
   }
@@ -121,37 +188,42 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
       limit: 1,
     });
 
+    document.getElementById('profile-skeleton').style.display = 'none';
+
     if (!businesses || businesses.length === 0) {
       document.getElementById('empty-state').style.display = 'block';
       return;
     }
 
     const b = businesses[0];
-    document.getElementById('empty-state').style.display = 'none';
-    document.getElementById('profile-content').style.display = 'block';
-    
     document.title = `CBL Directory — ${b.business_name}`;
-    
-    document.getElementById('profile-logo').innerHTML = b.logo_url 
+
+    document.getElementById('profile-logo').innerHTML = b.logo_url
       ? `<img src="${b.logo_url}" alt="${b.business_name}">`
-      : `<svg viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--text-dim)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
-    
+      : `<svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:rgba(255,255,255,.2);fill:none;stroke-width:1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+    document.getElementById('profile-eyebrow').textContent = b.city || 'local business';
     document.getElementById('profile-name').textContent = b.business_name;
     document.getElementById('profile-category').textContent = b.business_type || 'Business';
-    document.getElementById('profile-address').textContent = `${b.address || ''} ${b.city || 'Atlanta'}, ${b.state || 'GA'}`.trim();
+    document.getElementById('profile-address').textContent =
+      [b.address, b.city, b.state].filter(Boolean).join(', ');
     document.getElementById('profile-description').textContent = b.description || '';
-    
+
     let badges = '';
-    if (b.verified_by_admin) badges += '<span class="badge badge-partner">CBL Partner</span>';
+    if (b.verified_by_admin) badges += '<span class="badge badge-cbl-partner">CBL Partner</span>';
     document.getElementById('profile-badges').innerHTML = badges;
-    
+
     let contact = '';
-    if (b.website_url) contact += `<a href="${b.website_url}" target="_blank" class="btn-contact btn-primary">Visit Website</a>`;
-    contact += `<a href="https://app.citybucketlist.com" class="btn-contact">Book a Ride Here</a>`;
+    if (b.website_url)
+      contact += `<a href="${b.website_url}" target="_blank" rel="noopener" class="btn-contact primary">Visit Website</a>`;
+    contact += `<a href="https://app.citybucketlist.com" class="btn-contact">Book a CBL Ride Here</a>`;
     document.getElementById('profile-contact').innerHTML = contact;
+
+    document.getElementById('profile-content').style.display = 'block';
 
   } catch (err) {
     console.warn('Could not load business:', err.message);
+    document.getElementById('profile-skeleton').style.display = 'none';
     document.getElementById('empty-state').style.display = 'block';
   }
 })();

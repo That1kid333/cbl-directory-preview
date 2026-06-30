@@ -3,289 +3,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBL Directory — Post a Listing</title>
 <link rel="icon" type="image/png" href="/CBL-192.png">
 <link rel="apple-touch-icon" href="/CBL-512.png">
-<title>CBL Directory — Post a Listing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cbl-theme.css">
 <style>
-:root {
-  --gold: #D0922A;
-  --gold-light: #E0A83A;
-  --bg: #000000;
-  --card: #111111;
-  --border: rgba(255,255,255,0.08);
-  --text: #ffffff;
-  --text-dim: rgba(255,255,255,0.5);
-  --text-body: rgba(255,255,255,0.7);
-  --radius: 10px;
+/* ── Post form (page-specific) ── */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text-dim); font-size: 14px; margin-bottom: 28px;
+  transition: color .2s;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
-a { color:inherit; text-decoration:none; }
+.back-link:hover { color: var(--text); }
 
-.icon-svg { width:18px; height:18px; stroke:#fff; stroke-width:1.5; fill:none; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
+.post-form-section { max-width: 680px; }
 
-/* Header */
-.site-header { background:var(--bg); border-bottom:1px solid var(--border); }
-.header-inner { max-width:1200px; margin:0 auto; padding:12px 32px; display:flex; justify-content:space-between; align-items:center; }
-.brand-logo img { height:140px; width:auto; display:block; margin-left:-6px; }
-.home-link { font-size:28px; font-weight:900; display:flex; align-items:center; gap:6px; color:var(--text); letter-spacing:2px; }
-
-/* Page */
-.page-content { max-width:700px; margin:0 auto; padding:32px 24px 100px; }
-.page-title { font-size:28px; font-weight:900; margin-bottom:8px; }
-.accent { color:var(--gold); }
-.page-subtitle { color:var(--text-dim); font-size:14px; margin-bottom:32px; line-height:1.5; }
-
-/* Form */
-.form-section { margin-bottom:28px; }
-.form-label { font-size:13px; font-weight:600; color:var(--text-body); margin-bottom:8px; display:block; text-transform:uppercase; letter-spacing:0.5px; }
+.form-section { margin-bottom: 24px; }
+.form-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--text-body); margin-bottom: 8px; display: block;
+  text-transform: uppercase; letter-spacing: .12em;
+}
 .form-input, .form-select, .form-textarea {
-  width:100%; background:var(--card); border:1px solid var(--border); color:var(--text);
-  padding:14px 16px; border-radius:var(--radius); font-size:16px; font-family:inherit;
-  transition:border-color 0.2s;
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border); color: var(--text);
+  padding: 14px 16px; border-radius: 10px;
+  font-family: var(--font); font-size: 15px;
+  transition: border-color .2s; outline: none;
 }
-.form-input:focus, .form-select:focus, .form-textarea:focus { outline:none; border-color:var(--gold); }
-.form-textarea { min-height:120px; resize:vertical; }
-.form-select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; }
-.form-row { display:flex; gap:12px; }
-.form-row > * { flex:1; }
-.form-hint { font-size:11px; color:var(--text-dim); margin-top:6px; }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+}
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.form-row { display: flex; gap: 14px; }
+.form-row > * { flex: 1; }
+.form-hint { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+.form-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 
-/* Divider */
-.form-divider { border:none; border-top:1px solid var(--border); margin:32px 0; }
-
-/* Upgrade Section */
-.upgrade-section { margin-bottom:32px; }
-.upgrade-title { font-size:20px; font-weight:800; margin-bottom:4px; }
-.upgrade-subtitle { font-size:13px; color:var(--text-dim); margin-bottom:20px; }
+/* Upgrade options */
+.upgrade-section { margin-bottom: 32px; }
+.upgrade-title {
+  font-family: var(--font); font-size: 22px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 4px;
+}
+.upgrade-subtitle { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
 
 .upgrade-option {
-  background:var(--card); border:2px solid var(--border); border-radius:12px;
-  padding:16px 20px; margin-bottom:12px; cursor:pointer; transition:all 0.2s;
-  display:flex; align-items:center; gap:16px;
+  background: var(--surface); border: 2px solid var(--border);
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 12px;
+  cursor: pointer; transition: border-color .2s;
+  display: flex; align-items: center; gap: 16px;
 }
-.upgrade-option:hover { border-color:rgba(208,146,42,0.3); }
-.upgrade-option.selected { border-color:var(--gold); background:rgba(208,146,42,0.05); }
-.upgrade-option.selected .radio-dot { background:var(--gold); box-shadow:0 0 0 3px rgba(208,146,42,0.2); }
-
+.upgrade-option:hover { border-color: rgba(201,151,66,.35); }
+.upgrade-option.selected {
+  border-color: var(--gold);
+  background: rgba(201,151,66,.05);
+}
+.upgrade-option.selected .radio-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,151,66,.2);
+}
 .radio-dot {
-  width:20px; height:20px; border-radius:50%; border:2px solid var(--border);
-  flex-shrink:0; transition:all 0.2s;
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border); flex-shrink: 0; transition: all .2s;
 }
-.upgrade-info { flex:1; }
-.upgrade-info h4 { font-size:15px; font-weight:700; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
-.upgrade-info p { font-size:12px; color:var(--text-dim); line-height:1.4; }
-.upgrade-price { font-size:16px; font-weight:800; color:var(--gold); white-space:nowrap; }
-.upgrade-price .freq { font-size:11px; font-weight:500; color:var(--text-dim); }
-
+.upgrade-info { flex: 1; }
+.upgrade-info h4 {
+  font-size: 15px; font-weight: 700; margin-bottom: 2px;
+  display: flex; align-items: center; gap: 8px;
+}
+.upgrade-info p { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+.upgrade-price { font-size: 16px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+.upgrade-price .freq { font-size: 11px; font-weight: 500; color: var(--text-dim); }
 .badge-popular {
-  background:var(--gold); color:#000; font-size:10px; font-weight:700;
-  padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px;
+  background: var(--gold); color: #000;
+  font-size: 10px; font-weight: 800; padding: 2px 8px;
+  border-radius: 4px; text-transform: uppercase; letter-spacing: .05em;
 }
 
 /* Add-ons */
-.addon-grid { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
-.addon-chip {
-  background:var(--card); border:1px solid var(--border); border-radius:8px;
-  padding:10px 16px; cursor:pointer; transition:all 0.2s;
-  display:flex; align-items:center; gap:8px; font-size:13px;
+.addon-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color: var(--text-dim); text-transform: uppercase; letter-spacing: .12em;
+  margin-top: 24px; margin-bottom: 10px;
 }
-.addon-chip:hover { border-color:rgba(208,146,42,0.3); }
-.addon-chip.selected { border-color:var(--gold); background:rgba(208,146,42,0.05); }
-.addon-chip .check { width:16px; height:16px; border:2px solid var(--border); border-radius:4px; flex-shrink:0; transition:all 0.2s; display:flex; align-items:center; justify-content:center; }
-.addon-chip.selected .check { background:var(--gold); border-color:var(--gold); }
-.addon-chip .addon-price { color:var(--gold); font-weight:700; margin-left:4px; }
+.addon-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.addon-chip {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 16px; cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+}
+.addon-chip:hover { border-color: rgba(201,151,66,.35); }
+.addon-chip.selected { border-color: var(--gold); background: rgba(201,151,66,.06); }
+.addon-chip .check {
+  width: 16px; height: 16px; border: 2px solid var(--border);
+  border-radius: 4px; flex-shrink: 0; transition: all .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.addon-chip.selected .check { background: var(--gold); border-color: var(--gold); }
+.addon-price { color: var(--gold); font-weight: 800; margin-left: 4px; }
 
 /* Submit */
-.submit-section { margin-top:32px; }
+.submit-section { margin-top: 36px; }
+.total-line {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; padding: 14px 0; border-top: 1px solid var(--border);
+}
+.total-label { font-size: 14px; color: var(--text-body); font-weight: 600; }
+.total-amount { font-size: 24px; font-weight: 900; color: var(--gold); }
+.total-free { font-size: 24px; font-weight: 900; color: var(--green); }
 .btn-submit {
-  width:100%; background:var(--gold); color:#000; border:none;
-  padding:16px 24px; border-radius:var(--radius); font-size:16px; font-weight:700;
-  cursor:pointer; transition:all 0.2s;
+  width: 100%; background: var(--gold); color: #000; border: none;
+  padding: 16px 24px; border-radius: var(--radius-pill);
+  font-family: var(--font); font-size: 15px; font-weight: 900;
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; transition: background .2s;
 }
-.btn-submit:hover { background:var(--gold-light); }
-.total-line { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding:12px 0; border-top:1px solid var(--border); }
-.total-label { font-size:14px; color:var(--text-body); }
-.total-amount { font-size:22px; font-weight:800; color:var(--gold); }
-.total-free { font-size:22px; font-weight:800; color:#22C55E; }
+.btn-submit:hover { background: var(--gold-light); }
+.submit-note { text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 12px; }
 
-/* Back link */
-.back-link { display:inline-flex; align-items:center; gap:6px; color:var(--text-dim); font-size:14px; margin-bottom:24px; transition:color 0.2s; }
-.back-link:hover { color:var(--text); }
-
-/* Mobile */
-@media (max-width:768px) {
-  .header-inner { padding:12px 16px; }
-  .brand-logo img { height:72px; }
-  .home-link { font-size:18px; }
-  .page-content { padding:20px 16px 100px; }
-  .page-title { font-size:24px; }
-  .form-row { flex-direction:column; gap:0; }
-  .upgrade-option { padding:14px 16px; gap:12px; }
-  .addon-grid { flex-direction:column; }
-}
-
-/* Bottom nav */
-.mobile-bottom-nav{display:none}
-@media(max-width:768px){
-  body{padding-bottom:70px}
-  .mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,17,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.1);z-index:1000;padding:6px 0 env(safe-area-inset-bottom,6px)}
-  .bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.45);font-size:10px;font-weight:500;text-decoration:none;padding:6px 4px;min-height:48px;justify-content:center;transition:color 0.2s}
-  .bottom-tab.active{color:#D0922A}
-  .bottom-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media (max-width: 768px) {
+  .form-row { flex-direction: column; gap: 0; }
+  .addon-grid { flex-direction: column; }
+  .upgrade-option { padding: 14px 16px; gap: 12px; }
 }
 </style>
 </head>
 <body>
 
+<!-- ===== HEADER ===== -->
 <header class="site-header">
 <div class="header-inner">
-  <div class="brand-logo"><img src="cbl-directory-logo.svg" alt="CBL Directory"></div>
-  <a href="https://app.citybucketlist.com" class="home-link">HOME <span style="color:var(--gold);font-size:24px;">▶</span></a>
+  <div class="header-top">
+    <a href="https://citybucketlist.com" class="brand-logo">
+      <img src="cbl-logo-horizontal.jpg" alt="City Bucket List">
+      <div>
+        <div class="brand-logo-text"><span class="gold">Directory</span></div>
+        <div class="brand-logo-sub">citybucketlist.com</div>
+      </div>
+    </a>
+    <div class="header-right">
+      <a href="https://citybucketlist.com" class="home-link">
+        <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Main Site
+      </a>
+    </div>
+  </div>
 </div>
+<nav class="nav-tabs">
+  <a href="businesses.html" class="nav-tab">
+    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Local Businesses
+  </a>
+  <a href="index.html" class="nav-tab">
+    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Classifieds
+  </a>
+  <a href="post.html" class="nav-tab active">
+    <svg class="icon-svg gold" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Post a Listing
+  </a>
+</nav>
 </header>
 
+<!-- ===== PAGE CONTENT ===== -->
 <div class="page-content">
   <a href="index.html" class="back-link">
     <svg class="icon-svg" viewBox="0 0 24 24" style="width:16px;height:16px"><polyline points="15 18 9 12 15 6"/></svg>
     Back to Classifieds
   </a>
 
+  <div class="page-eyebrow">free to post · upgrade anytime</div>
   <h1 class="page-title">Post a <span class="accent">Listing</span></h1>
   <p class="page-subtitle">Free to post — upgrade anytime for more visibility</p>
 
   <!-- Listing Details -->
-  <div class="form-section">
-    <label class="form-label">Listing Title</label>
-    <input class="form-input" type="text" placeholder="e.g. IKEA Malm Dresser — White, 6-Drawer">
-  </div>
-
-  <div class="form-section">
-    <label class="form-label">Description</label>
-    <textarea class="form-textarea" placeholder="Describe your item, service, or offer..."></textarea>
-  </div>
-
-  <div class="form-row">
+  <div class="post-form-section">
     <div class="form-section">
-      <label class="form-label">Category</label>
-      <select class="form-select">
-        <option>Select category</option>
-        <option>Furniture</option>
-        <option>Electronics</option>
-        <option>Fashion</option>
-        <option>Sports</option>
-        <option>Tools</option>
-        <option>Free Stuff</option>
-        <option>Services</option>
-        <option>Jobs</option>
-        <option>Housing</option>
-        <option>Tickets</option>
-        <option>Vehicles</option>
-        <option>Other</option>
-      </select>
+      <label class="form-label">Listing Title</label>
+      <input class="form-input" type="text" name="title" placeholder="e.g. IKEA Malm Dresser — White, 6-Drawer">
     </div>
+
     <div class="form-section">
-      <label class="form-label">Price</label>
-      <input class="form-input" type="text" placeholder="$0.00 or FREE">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" name="description" placeholder="Describe your item, service, or offer..."></textarea>
     </div>
-  </div>
 
-  <div class="form-row">
-    <div class="form-section">
-      <label class="form-label">Condition</label>
-      <select class="form-select">
-        <option>Select condition</option>
-        <option>New</option>
-        <option>Like New</option>
-        <option>Great</option>
-        <option>Good</option>
-        <option>Fair</option>
-        <option>For Parts</option>
-      </select>
-    </div>
-    <div class="form-section">
-      <label class="form-label">Location</label>
-      <input class="form-input" type="text" placeholder="e.g. Midtown, Atlanta">
-    </div>
-  </div>
-
-  <hr class="form-divider">
-
-  <!-- Upgrade Options -->
-  <div class="upgrade-section">
-    <div class="upgrade-title">Make it <span class="accent">stand out</span></div>
-    <p class="upgrade-subtitle">Free listings work — but upgraded listings sell 10x faster</p>
-
-    <div class="upgrade-option selected" onclick="selectPlan(this)">
-      <div class="radio-dot" style="background:var(--gold);box-shadow:0 0 0 3px rgba(208,146,42,0.2)"></div>
-      <div class="upgrade-info">
-        <h4>Basic</h4>
-        <p>Text-only listing, 30 days active, category placement</p>
+    <div class="form-row">
+      <div class="form-section">
+        <label class="form-label">Category</label>
+        <select class="form-select" name="category">
+          <option value="">Select category</option>
+          <option value="furniture">Furniture</option>
+          <option value="electronics">Electronics</option>
+          <option value="vehicles">Vehicles</option>
+          <option value="services">Services</option>
+          <option value="jobs">Jobs</option>
+          <option value="housing">Housing</option>
+          <option value="tickets">Tickets</option>
+          <option value="free">Free Stuff</option>
+          <option value="general">General</option>
+        </select>
       </div>
-      <div class="upgrade-price" style="color:#22C55E">Free</div>
-    </div>
-
-    <div class="upgrade-option" onclick="selectPlan(this)">
-      <div class="radio-dot"></div>
-      <div class="upgrade-info">
-        <h4>
-          <svg class="icon-svg" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--gold)"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Photo Boost
-        </h4>
-        <p>Add up to 5 photos — listings with photos get 3x more clicks</p>
-      </div>
-      <div class="upgrade-price">$2.99</div>
-    </div>
-
-    <div class="upgrade-option" onclick="selectPlan(this)">
-      <div class="radio-dot"></div>
-      <div class="upgrade-info">
-        <h4>
-          <svg class="icon-svg" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Featured
-          <span class="badge-popular">Most Popular</span>
-        </h4>
-        <p>Gold border, top of category, featured section placement</p>
-      </div>
-      <div class="upgrade-price">$4.99 <span class="freq">/wk</span></div>
-    </div>
-
-    <!-- Add-ons -->
-    <p style="font-size:12px;color:var(--text-dim);margin-top:20px;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">Add-ons</p>
-    <div class="addon-grid">
-      <div class="addon-chip" onclick="toggleAddon(this)">
-        <div class="check"></div>
-        <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        Urgent Badge <span class="addon-price">$1.99</span>
-      </div>
-      <div class="addon-chip" onclick="toggleAddon(this)">
-        <div class="check"></div>
-        <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
-        Bump to Top <span class="addon-price">$0.99</span>
+      <div class="form-section">
+        <label class="form-label">Price</label>
+        <input class="form-input" type="text" name="price" placeholder="$0.00 or FREE">
       </div>
     </div>
-  </div>
 
-  <!-- Total & Submit -->
-  <div class="submit-section">
-    <div class="total-line">
-      <span class="total-label">Total</span>
-      <span class="total-free" id="total-display">Free</span>
+    <div class="form-row">
+      <div class="form-section">
+        <label class="form-label">Condition</label>
+        <select class="form-select" name="condition">
+          <option value="">Select condition</option>
+          <option value="new">New</option>
+          <option value="like_new">Like New</option>
+          <option value="great">Great</option>
+          <option value="good">Good</option>
+          <option value="fair">Fair</option>
+          <option value="parts">For Parts</option>
+        </select>
+      </div>
+      <div class="form-section">
+        <label class="form-label">Location</label>
+        <input class="form-input" type="text" name="city" placeholder="e.g. Midtown, Atlanta">
+      </div>
     </div>
-    <button class="btn-submit">Post My Listing</button>
-    <p style="text-align:center;font-size:11px;color:var(--text-dim);margin-top:12px;">You can upgrade or add-on anytime after posting</p>
+
+    <hr class="form-divider">
+
+    <!-- Upgrade Options -->
+    <div class="upgrade-section">
+      <div class="upgrade-title">Make it <span class="accent">stand out</span></div>
+      <p class="upgrade-subtitle">Free listings work — but upgraded listings sell 10× faster</p>
+
+      <div class="upgrade-option selected" onclick="selectPlan(this)" data-tier="basic">
+        <div class="radio-dot" style="background:var(--gold);box-shadow:0 0 0 3px rgba(201,151,66,.2)"></div>
+        <div class="upgrade-info">
+          <h4>Basic</h4>
+          <p>Text-only listing, 30 days active, category placement</p>
+        </div>
+        <div class="upgrade-price" style="color:var(--green)">Free</div>
+      </div>
+
+      <div class="upgrade-option" onclick="selectPlan(this)" data-tier="photo">
+        <div class="radio-dot"></div>
+        <div class="upgrade-info">
+          <h4>
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--gold)"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Photo Boost
+          </h4>
+          <p>Add up to 5 photos — listings with photos get 3× more clicks</p>
+        </div>
+        <div class="upgrade-price">$2.99</div>
+      </div>
+
+      <div class="upgrade-option" onclick="selectPlan(this)" data-tier="featured">
+        <div class="radio-dot"></div>
+        <div class="upgrade-info">
+          <h4>
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Featured
+            <span class="badge-popular">Most Popular</span>
+          </h4>
+          <p>Gold border, top of category, featured section placement</p>
+        </div>
+        <div class="upgrade-price">$4.99 <span class="freq">/wk</span></div>
+      </div>
+
+      <!-- Add-ons -->
+      <p class="addon-label">Add-ons</p>
+      <div class="addon-grid">
+        <div class="addon-chip" onclick="toggleAddon(this)" data-addon="urgent">
+          <div class="check"></div>
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Urgent Badge <span class="addon-price">$1.99</span>
+        </div>
+        <div class="addon-chip" onclick="toggleAddon(this)" data-addon="bump">
+          <div class="check"></div>
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold)"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+          Bump to Top <span class="addon-price">$0.99</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total & Submit -->
+    <div class="submit-section">
+      <div class="total-line">
+        <span class="total-label">Total</span>
+        <span class="total-free" id="total-display">Free</span>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">Post My Listing</button>
+      <p class="submit-note">You can upgrade or add-on anytime after posting</p>
+    </div>
   </div>
 </div>
 
-<!-- Bottom Nav -->
+<!-- ===== MOBILE BOTTOM NAV ===== -->
 <nav class="mobile-bottom-nav">
-  <a href="businesses.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Businesses</span></a>
-  <a href="travel.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Travel</span></a>
-  <a href="partners.html" class="bottom-tab"><img src="handshake.png" alt="Partners" style="width:22px;height:22px;object-fit:contain"><span>Partners</span></a>
-  <a href="index.html" class="bottom-tab active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Classifieds</span></a>
-  <a href="shopping.html" class="bottom-tab"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg><span>Shopping</span></a>
+  <a href="businesses.html" class="bottom-tab">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span class="bottom-label">Businesses</span>
+  </a>
+  <a href="index.html" class="bottom-tab">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span class="bottom-label">Classifieds</span>
+  </a>
+  <a href="post.html" class="bottom-tab active">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span class="bottom-label">Post</span>
+  </a>
 </nav>
 
 <script>
@@ -297,7 +329,7 @@ function selectPlan(el) {
   });
   el.classList.add('selected');
   el.querySelector('.radio-dot').style.background = 'var(--gold)';
-  el.querySelector('.radio-dot').style.boxShadow = '0 0 0 3px rgba(208,146,42,0.2)';
+  el.querySelector('.radio-dot').style.boxShadow = '0 0 0 3px rgba(201,151,66,.2)';
   updateTotal();
 }
 function toggleAddon(el) {
@@ -308,12 +340,12 @@ function updateTotal() {
   let total = 0;
   const selected = document.querySelector('.upgrade-option.selected');
   if (selected) {
-    const price = selected.querySelector('.upgrade-price').textContent;
-    const match = price.match(/\$([\d.]+)/);
+    const priceEl = selected.querySelector('.upgrade-price');
+    const match = priceEl?.textContent?.match(/\$([\d.]+)/);
     if (match) total += parseFloat(match[1]);
   }
   document.querySelectorAll('.addon-chip.selected').forEach(a => {
-    const match = a.querySelector('.addon-price').textContent.match(/\$([\d.]+)/);
+    const match = a.querySelector('.addon-price')?.textContent?.match(/\$([\d.]+)/);
     if (match) total += parseFloat(match[1]);
   });
   const display = document.getElementById('total-display');
@@ -325,6 +357,10 @@ function updateTotal() {
     display.className = 'total-amount';
   }
 }
+function handleSubmit() {
+  if (!auth.isLoggedIn()) { showAuthModal(); return; }
+  submitListing();
+}
 </script>
 
 <script src="supabase.js"></script>
@@ -332,49 +368,42 @@ function updateTotal() {
 // ── Auth gate ──────────────────────────────────────────────
 const authModal = document.createElement('div');
 authModal.id = 'auth-modal';
-authModal.style.cssText = `
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
-  z-index:9999;align-items:center;justify-content:center;
-`;
+authModal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center;';
 authModal.innerHTML = `
-  <div style="background:#111;border:1px solid rgba(208,146,42,.3);border-radius:16px;padding:36px;width:90%;max-width:400px;">
-    <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Sign in to post</h2>
+  <div style="background:#141414;border:1px solid rgba(201,151,66,.3);border-radius:18px 0 18px 0;padding:36px;width:90%;max-width:400px;">
+    <h2 style="font-family:var(--font);font-size:22px;font-weight:900;text-transform:uppercase;margin-bottom:6px;">Sign in to post</h2>
     <p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:24px;">Use your CBL account — same login as the app</p>
     <div id="auth-error" style="display:none;background:rgba(255,68,68,.1);border:1px solid rgba(255,68,68,.3);color:#ff6b6b;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;"></div>
     <input id="auth-email" type="email" placeholder="Email address"
-      style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px 16px;border-radius:10px;font-size:15px;outline:none;margin-bottom:10px;display:block;">
+      style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px 16px;border-radius:10px;font-size:15px;outline:none;margin-bottom:10px;display:block;font-family:var(--font);">
     <input id="auth-password" type="password" placeholder="Password"
-      style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px 16px;border-radius:10px;font-size:15px;outline:none;margin-bottom:16px;display:block;">
+      style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px 16px;border-radius:10px;font-size:15px;outline:none;margin-bottom:16px;display:block;font-family:var(--font);">
     <button id="auth-submit" onclick="handleSignIn()"
-      style="width:100%;background:#D0922A;color:#000;border:none;padding:14px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;">
+      style="width:100%;background:var(--gold);color:#000;border:none;padding:14px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;font-family:var(--font);letter-spacing:.06em;text-transform:uppercase;">
       Sign In
     </button>
     <p style="text-align:center;margin-top:14px;font-size:13px;color:rgba(255,255,255,.4);">
-      Don't have an account? <a href="https://app.citybucketlist.com" style="color:#D0922A;">Sign up on CBL</a>
+      Don't have an account? <a href="https://app.citybucketlist.com" style="color:var(--gold);">Sign up on CBL</a>
     </p>
   </div>`;
 document.body.appendChild(authModal);
 
-function showAuthModal() {
-  authModal.style.display = 'flex';
-}
+function showAuthModal() { authModal.style.display = 'flex'; }
 
 async function handleSignIn() {
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
   const btn = document.getElementById('auth-submit');
   const errEl = document.getElementById('auth-error');
-
   if (!email || !password) return;
   btn.textContent = 'Signing in...';
   btn.disabled = true;
-
   try {
     const result = await auth.signIn(email, password);
     if (result.access_token) {
       authModal.style.display = 'none';
       document.getElementById('auth-prompt')?.remove();
-      showPostForm();
+      document.querySelector('.post-form-section').style.display = 'block';
     } else {
       errEl.textContent = result.error_description || 'Invalid email or password';
       errEl.style.display = 'block';
@@ -388,100 +417,60 @@ async function handleSignIn() {
   }
 }
 
-function showPostForm() {
-  const formSection = document.querySelector('.post-form-section');
-  if (formSection) formSection.style.display = 'block';
-  const prompt = document.getElementById('auth-prompt');
-  if (prompt) prompt.remove();
-}
-
 // Check auth on load
 document.addEventListener('DOMContentLoaded', () => {
   const formSection = document.querySelector('.post-form-section');
   if (!auth.isLoggedIn()) {
     if (formSection) formSection.style.display = 'none';
-    // Insert prompt above form
     const pageContent = document.querySelector('.page-content');
     if (pageContent) {
       const prompt = document.createElement('div');
       prompt.id = 'auth-prompt';
-      prompt.style.cssText = 'background:#111;border:1px solid rgba(208,146,42,.2);border-radius:14px;padding:32px;text-align:center;margin-bottom:24px;';
+      prompt.style.cssText = 'background:#141414;border:1px solid rgba(201,151,66,.2);border-radius:18px 0 18px 0;padding:36px;text-align:center;margin-bottom:24px;';
       prompt.innerHTML = `
-        <div style="font-size:32px;margin-bottom:12px;">🔐</div>
-        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;">Sign in to post a listing</h3>
-        <p style="color:rgba(255,255,255,.5);font-size:14px;margin-bottom:20px;">Use your existing CBL account</p>
-        <button onclick="showAuthModal()" style="background:#D0922A;color:#000;border:none;padding:12px 32px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;">Sign In</button>
+        <div style="font-size:36px;margin-bottom:14px;">🔐</div>
+        <h3 style="font-family:var(--font);font-size:20px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">Sign in to post a listing</h3>
+        <p style="color:rgba(255,255,255,.5);font-size:14px;margin-bottom:24px;">Use your existing CBL account</p>
+        <button onclick="showAuthModal()" style="background:var(--gold);color:#000;border:none;padding:13px 36px;border-radius:999px;font-weight:900;font-size:14px;cursor:pointer;font-family:var(--font);letter-spacing:.06em;text-transform:uppercase;">Sign In</button>
       `;
-      pageContent.insertBefore(prompt, pageContent.firstChild);
+      pageContent.insertBefore(prompt, pageContent.children[1]);
     }
-  } else {
-    showPostForm();
   }
 });
 
-// ── Form submission ────────────────────────────────────────
-async function submitListing(e) {
-  e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('button[type="submit"]');
+async function submitListing() {
   const token = auth.getToken();
-
   if (!token) { showAuthModal(); return; }
 
-  // Determine tier from selected upgrade option
   const selectedTier = document.querySelector('.upgrade-option.selected');
   const tier = selectedTier?.dataset?.tier || 'basic';
-  const featured = tier === 'featured' || tier === 'pro';
 
   const payload = {
-    title: form.querySelector('[name="title"]')?.value?.trim(),
-    description: form.querySelector('[name="description"]')?.value?.trim(),
-    category: form.querySelector('[name="category"]')?.value || 'general',
-    price: parseFloat(form.querySelector('[name="price"]')?.value) || null,
-    price_type: form.querySelector('[name="price_type"]')?.value || 'fixed',
-    city: form.querySelector('[name="city"]')?.value?.trim() || 'Atlanta',
-    neighborhood: form.querySelector('[name="neighborhood"]')?.value?.trim() || null,
+    title: document.querySelector('[name="title"]')?.value?.trim(),
+    description: document.querySelector('[name="description"]')?.value?.trim(),
+    category: document.querySelector('[name="category"]')?.value || 'general',
+    price: parseFloat(document.querySelector('[name="price"]')?.value) || null,
+    city: document.querySelector('[name="city"]')?.value?.trim() || 'Atlanta',
     tier,
-    featured,
+    featured: tier === 'featured',
     urgent: !!document.querySelector('.addon-chip.selected[data-addon="urgent"]'),
+    status: 'active',
   };
 
-  if (!payload.title) {
-    alert('Please enter a title for your listing');
-    return;
-  }
+  if (!payload.title) { alert('Please enter a title for your listing'); return; }
 
+  const btn = document.querySelector('.btn-submit');
   btn.textContent = 'Posting...';
   btn.disabled = true;
 
   try {
     await db.post('directory_listings', payload, token);
-    // Success — redirect to classifieds
     window.location.href = 'index.html?posted=1';
   } catch (err) {
-    console.error(err);
-    const msg = err.message.includes('JWT') ? 'Session expired — please sign in again' : 'Failed to post listing. Please try again.';
-    alert(msg);
-    if (err.message.includes('JWT')) { auth.signOut(); }
-  } finally {
-    btn.textContent = 'Post Listing';
+    alert('Could not post listing: ' + err.message);
+    btn.textContent = 'Post My Listing';
     btn.disabled = false;
   }
-}
-
-// Attach submit handler to any form on the page
-document.addEventListener('DOMContentLoaded', () => {
-  const form = document.querySelector('form.listing-form, form#listing-form, .post-form form');
-  if (form) form.addEventListener('submit', submitListing);
-});
-
-// Show success banner if redirected after posting
-if (new URLSearchParams(location.search).get('posted')) {
-  const banner = document.createElement('div');
-  banner.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#22C55E;color:#fff;padding:14px 28px;border-radius:10px;font-weight:700;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.4)';
-  banner.textContent = '✅ Listing posted successfully!';
-  document.body.appendChild(banner);
-  setTimeout(() => banner.remove(), 4000);
 }
 </script>
 </body>

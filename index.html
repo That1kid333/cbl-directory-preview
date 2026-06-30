@@ -6,614 +6,15 @@
 <title>CBL Directory — Local Classifieds</title>
 <link rel="icon" type="image/png" href="/CBL-192.png">
 <link rel="apple-touch-icon" href="/CBL-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cbl-theme.css">
 <style>
-:root {
-  --gold: #D0922A;
-  --gold-dark: #D0922A;
-  --gold-light: #E0A83A;
-  --bg: #000000;
-  --card: #111111;
-  --card-hover: #1a1a1a;
-  --border: rgba(255,255,255,0.08);
-  --text: #ffffff;
-  --text-dim: rgba(255,255,255,0.5);
-  --text-body: rgba(255,255,255,0.7);
-  --urgent: #FF4444;
-  --green: #22C55E;
-  --radius: 10px;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { overflow-x: hidden; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; max-width: 100vw; }
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; font-family: inherit; }
-
-/* White line icons */
-.icon-svg { width: 18px; height: 18px; stroke: #ffffff; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
-.icon-svg.gold { stroke: var(--gold); }
-.icon-svg.small { width: 14px; height: 14px; }
-
-/* ===== HEADER ===== */
-.site-header {
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.header-inner {
-  max-width: 1200px; margin: 0 auto; padding: 12px 32px 0;
-}
-.header-top {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  margin-bottom: 8px;
-}
-.brand-logo img { height: 140px; width: auto; display: block; margin-left: -6px; }
-.header-right {
-  display: flex; align-items: center; gap: 16px;
-}
-.home-link {
-  font-size: 28px; font-weight: 900;
-  display: flex; align-items: center; gap: 6px;
-  color: var(--text);
-  letter-spacing: 2px;
-  transition: color 0.2s;
-}
-.home-link:hover { color: var(--gold); }
-.home-link .icon-svg { width: 24px; height: 24px; stroke: var(--gold); }
-
-/* Nav Tabs */
-.nav-tabs {
-  display: flex; gap: 0; margin-top: 0;
-  max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 32px;
-}
-.nav-tabs .nav-tab:first-child { padding-left: 0; }
-.nav-tab {
-  padding: 12px 20px;
-  font-size: 14px; font-weight: 500;
-  color: var(--text-dim);
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s;
-  display: flex; align-items: center; gap: 8px;
-}
-.nav-tab:hover { color: var(--text); }
-.nav-tab.active img { filter: brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%); }
-.nav-tab.active {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
-}
-
-/* ===== PAGE CONTENT ===== */
-.page-content { max-width: 1200px; margin: 0 auto; padding: 32px 32px 60px; }
-
-.page-title-row {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  margin-bottom: 8px;
-}
-.page-title { font-size: 32px; font-weight: 800; }
-.page-title .accent { color: var(--gold); }
-.page-subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 24px; }
-.btn-outline-gold {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--text);
-  padding: 10px 20px;
-  border-radius: var(--radius);
-  font-weight: 600; font-size: 14px;
-  display: flex; align-items: center; gap: 6px;
-}
-.btn-outline-gold:hover { background: rgba(208,146,42,0.1); }
-
-/* Search Bar */
-.search-bar {
-  display: flex; gap: 0; margin-bottom: 20px;
-  background: var(--card);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-.search-bar input, .search-bar select {
-  background: transparent;
-  border: none; border-right: 1px solid var(--border);
-  padding: 14px 16px;
-  color: var(--text);
-  font-size: 14px;
-  outline: none;
-}
-.search-bar input { flex: 1; }
-.search-bar input::placeholder { color: var(--text-dim); }
-.search-bar select { width: 160px; }
-.search-bar option { background: #222; }
-.btn-search {
-  background: var(--gold);
-  color: #000;
-  border: none;
-  padding: 14px 24px;
-  font-weight: 700; font-size: 14px;
-  display: flex; align-items: center; gap: 6px;
-}
-.btn-search:hover { background: var(--gold-light); }
-
-/* Category Pills */
-.cat-pills {
-  display: flex; gap: 8px; flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-.cat-pill {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--text-body);
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 13px; font-weight: 500;
-  display: flex; align-items: center; gap: 6px;
-  transition: all 0.2s;
-}
-.cat-pill:hover { border-color: var(--gold); color: var(--text); }
-.cat-pill.active {
-  background: var(--gold);
-  color: #000;
-  border-color: var(--gold);
-  font-weight: 700;
-}
-.cat-pill .icon-svg { width: 15px; height: 15px; }
-.cat-pill.active .icon-svg { stroke: #000; }
-
-/* Upgrade Banner */
-.upgrade-banner {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 24px;
-  display: flex; align-items: center; gap: 20px;
-  margin-bottom: 32px;
-}
-.upgrade-banner-icon { display: flex; align-items: center; }
-.upgrade-banner-icon .icon-svg { width: 36px; height: 36px; stroke: var(--gold); }
-.upgrade-banner-content { flex: 1; }
-.upgrade-banner h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.upgrade-banner p { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; }
-.upgrade-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-.upgrade-tag {
-  background: rgba(208,146,42,0.1);
-  border: 1px solid rgba(208,146,42,0.2);
-  color: var(--gold);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 11px; font-weight: 600;
-  display: flex; align-items: center; gap: 4px;
-}
-.upgrade-tag .icon-svg { width: 12px; height: 12px; stroke: var(--gold); }
-
-/* ===== FEATURED CARDS ===== */
-.section-label {
-  color: var(--gold);
-  font-size: 13px; font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 16px;
-  display: flex; align-items: center; gap: 8px;
-}
-.section-label .icon-svg { width: 16px; height: 16px; stroke: var(--gold); }
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.featured-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s;
-}
-.featured-card:hover { transform: translateY(-2px); border-color: rgba(208,146,42,0.3); }
-.featured-card a { display: block; }
-.card-image {
-  position: relative;
-  height: 200px;
-  overflow: hidden;
-}
-.card-image img { width: 100%; height: 100%; object-fit: cover; }
-.card-badges {
-  position: absolute; top: 10px; left: 10px;
-  display: flex; gap: 6px;
-}
-.badge-featured {
-  background: var(--gold);
-  color: #000;
-  padding: 4px 10px;
-  border-radius: 5px;
-  font-size: 10px; font-weight: 800;
-  text-transform: uppercase;
-  display: flex; align-items: center; gap: 4px;
-}
-.badge-verified {
-  background: var(--green);
-  color: #fff;
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-size: 10px; font-weight: 700;
-  display: flex; align-items: center; gap: 3px;
-}
-.badge-urgent {
-  background: var(--urgent);
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 5px;
-  font-size: 10px; font-weight: 800;
-  text-transform: uppercase;
-  display: flex; align-items: center; gap: 4px;
-}
-.card-price {
-  position: absolute; bottom: 10px; left: 10px;
-  font-size: 22px; font-weight: 800;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-}
+/* ── Page-specific only ── */
 .card-photos {
   position: absolute; bottom: 10px; right: 10px;
-  background: rgba(0,0,0,0.6);
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-size: 11px; color: var(--text-body);
+  background: rgba(0,0,0,.65); padding: 4px 8px; border-radius: 5px;
+  font-size: 11px; color: rgba(255,255,255,.8);
   display: flex; align-items: center; gap: 4px;
 }
-.card-body { padding: 14px 16px; }
-.card-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
-.card-category {
-  color: var(--gold);
-  font-size: 12px; font-weight: 500;
-  margin-bottom: 8px;
-  display: flex; align-items: center; gap: 4px;
-}
-.card-desc {
-  color: var(--text-dim);
-  font-size: 12px; line-height: 1.5;
-  margin-bottom: 10px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.card-meta {
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; color: var(--text-dim);
-  margin-bottom: 10px;
-}
-.card-footer {
-  display: flex; align-items: center; gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
-}
-.card-footer .avatar {
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.card-footer .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.card-footer .name { font-weight: 600; }
-.badge-member {
-  background: rgba(208,146,42,0.15);
-  color: var(--gold);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 10px; font-weight: 700;
-}
-.badge-partner {
-  background: rgba(34,197,94,0.15);
-  color: var(--green);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 10px; font-weight: 700;
-}
-.card-footer .views { margin-left: auto; color: var(--text-dim); display: flex; align-items: center; gap: 3px; }
-
-/* ===== RIDE BANNER ===== */
-.ride-banner {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 24px;
-  display: flex; align-items: center; gap: 16px;
-  margin-bottom: 32px;
-}
-.ride-banner .icon-svg { width: 32px; height: 32px; stroke: var(--gold); }
-.ride-banner-text { flex: 1; }
-.ride-banner-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-.ride-banner-text p { font-size: 12px; color: var(--text-dim); }
-.btn-ride-banner {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--text);
-  padding: 10px 20px;
-  border-radius: var(--radius);
-  font-weight: 600; font-size: 13px;
-  white-space: nowrap;
-}
-.btn-ride-banner:hover { background: rgba(208,146,42,0.1); }
-
-/* ===== BASIC LISTINGS ===== */
-.basic-label {
-  color: var(--text-dim);
-  font-size: 12px; font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-  display: flex; align-items: center; gap: 6px;
-}
-.basic-listing {
-  display: flex; align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-  gap: 16px;
-  transition: background 0.2s;
-}
-.basic-listing:hover { background: rgba(255,255,255,0.02); }
-.listing-price {
-  font-size: 16px; font-weight: 800;
-  color: var(--gold);
-  min-width: 80px;
-}
-.listing-main { flex: 1; }
-.listing-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
-.listing-tags { display: flex; gap: 6px; align-items: center; }
-.listing-tag {
-  font-size: 11px; color: var(--text-dim);
-  display: flex; align-items: center; gap: 4px;
-}
-.listing-tag .cat-color { color: var(--gold); font-weight: 600; display: flex; align-items: center; gap: 3px; }
-.listing-right {
-  text-align: right;
-  min-width: 140px;
-}
-.listing-location { font-size: 12px; color: var(--text-dim); margin-bottom: 2px; display: flex; align-items: center; gap: 3px; justify-content: flex-end; }
-.listing-time { font-size: 11px; color: var(--text-dim); }
-.btn-boost {
-  background: rgba(208,146,42,0.1);
-  border: 1px solid rgba(208,146,42,0.2);
-  color: var(--gold);
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 12px; font-weight: 600;
-  white-space: nowrap;
-  display: flex; align-items: center; gap: 4px;
-}
-.btn-boost:hover { background: rgba(208,146,42,0.2); }
-
-/* ===== PRICING TIERS ===== */
-.pricing-section {
-  margin-top: 48px;
-  text-align: center;
-}
-.pricing-section h2 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
-.pricing-section .subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 32px; }
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-.pricing-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 28px 20px;
-  text-align: center;
-  position: relative;
-}
-.pricing-card.popular { border-color: var(--gold); }
-.popular-badge {
-  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-  background: var(--gold);
-  color: #000;
-  padding: 4px 12px;
-  border-radius: 10px;
-  font-size: 10px; font-weight: 800;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.pricing-icon { margin-bottom: 12px; display: flex; justify-content: center; }
-.pricing-icon .icon-svg { width: 32px; height: 32px; stroke: var(--gold); }
-.pricing-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-.pricing-amount { font-size: 32px; font-weight: 900; color: var(--gold); }
-.pricing-freq { font-size: 12px; color: var(--text-dim); margin-bottom: 20px; }
-.pricing-features { list-style: none; text-align: left; margin-bottom: 24px; }
-.pricing-features li {
-  font-size: 13px; color: var(--text-body);
-  padding: 5px 0;
-  display: flex; align-items: center; gap: 8px;
-}
-.pricing-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
-.pricing-features li.no::before { content: '✗'; color: var(--text-dim); }
-.pricing-features li.no { color: var(--text-dim); }
-.btn-pricing {
-  width: 100%;
-  padding: 12px;
-  border-radius: var(--radius);
-  font-weight: 700; font-size: 14px;
-  border: none;
-}
-.btn-pricing.free { background: rgba(255,255,255,0.08); color: var(--text); }
-.btn-pricing.paid { background: var(--gold); color: #000; }
-.btn-pricing:hover { opacity: 0.9; }
-
-/* ===== RESPONSIVE ===== */
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-  html { font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-  body { padding-bottom: 80px; overflow-x: hidden; }
-
-  /* Header */
-  .site-header { padding: 12px 16px 0; }
-  .header-inner { padding: 8px 16px 0; }
-  .brand-logo img { height: 56px; }
-  .home-link { font-size: 16px; }
-  .nav-tabs { display: none !important; }
-
-  /* Page content */
-  .page-content { padding: 24px 16px 100px; }
-  
-  /* Title row - stack vertically with spacing */
-  .page-title-row { 
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .page-title { font-size: 26px; }
-  .page-subtitle { margin-bottom: 20px; }
-
-  /* Search bar - stack vertically */
-  .search-bar { 
-    flex-direction: column;
-    gap: 0;
-    border-radius: 12px;
-    margin-bottom: 24px;
-  }
-  .search-bar input {
-    width: 100%;
-    background: var(--card) !important;
-    border-right: none !important;
-    border-bottom: 1px solid var(--border);
-    border-radius: 12px 12px 0 0;
-    padding: 14px 16px;
-    font-size: 16px;
-  }
-  .search-bar select { 
-    width: 100%;
-    background: var(--card) !important;
-    border-right: none !important;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    padding: 14px 16px;
-    font-size: 16px;
-  }
-  .search-bar select:last-of-type {
-    border-radius: 0;
-  }
-  .search-bar button { 
-    padding: 14px;
-    font-size: 15px;
-    border-radius: 0 0 12px 12px;
-    width: 100%;
-    justify-content: center;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Category pills - horizontal scroll with spacing */
-  .cat-pills { 
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px; 
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px;
-    margin-bottom: 24px;
-    scrollbar-width: none;
-  }
-  .cat-pills::-webkit-scrollbar { display: none; }
-  .cat-pill { 
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 10px 16px;
-    font-size: 13px;
-    min-height: 40px;
-  }
-  
-  /* Section labels - clear spacing above and below */
-  .section-label { 
-    margin-top: 8px;
-    margin-bottom: 16px;
-  }
-
-  /* Featured grid */
-  .featured-grid { 
-    grid-template-columns: 1fr; 
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-  .featured-card { border-radius: 12px; }
-  .featured-card h3 { font-size: 17px; }
-
-  /* Basic listings */
-  .basic-listings { margin-bottom: 32px; }
-  .basic-listing { 
-    flex-direction: column; 
-    padding: 14px;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .listing-right { 
-    width: 100%;
-    text-align: left;
-  }
-
-  /* Pricing section */
-  .pricing-section { padding: 32px 0; }
-  .pricing-section h2 { font-size: 22px; }
-  .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
-  .pricing-card { padding: 20px 16px; border-radius: 12px; }
-  .pricing-features { text-align: left; }
-
-  /* Images */
-  img { max-width: 100%; height: auto; }
-
-  /* Buttons - minimum 44px touch target */
-  .btn-outline-gold, .btn-gold-filled, .btn-pricing, .btn-boost {
-    min-height: 44px;
-    padding: 12px 20px;
-    font-size: 15px;
-    border-radius: 10px;
-  }
-
-  /* Pricing grid - 2 columns on mobile */
-  .pricing-grid { 
-    grid-template-columns: 1fr 1fr; 
-    gap: 12px; 
-  }
-  .pricing-card { 
-    padding: 16px 12px; 
-    border-radius: 12px; 
-  }
-  .pricing-card h3 { font-size: 14px; }
-  .pricing-amount { font-size: 20px; }
-
-  /* Touch */
-  * { -webkit-tap-highlight-color: transparent; }
-  a, button { touch-action: manipulation; }
-}
-
-/* Bottom navigation - always visible on mobile */
-.mobile-bottom-nav { display: none; }
-@media (max-width: 768px) {
-  .mobile-bottom-nav {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(17,17,17,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(255,255,255,0.1);
-    z-index: 1000; padding: 6px 0 env(safe-area-inset-bottom, 6px);
-  }
-  .bottom-tab {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    color: rgba(255,255,255,0.45); font-size: 10px; font-weight: 500;
-    text-decoration: none; padding: 6px 4px; min-height: 48px; justify-content: center;
-    transition: color 0.2s;
-  }
-  .bottom-tab.active { color: #D0922A; }
-  .bottom-tab.active img { filter: brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(10deg) brightness(95%); }
-  .bottom-tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; }
-  .bottom-tab img { width: 22px; height: 22px; object-fit: contain; }
-  .bottom-tab span { letter-spacing: 0.3px; }
-}
-
-/* Small phones */
-@media (max-width: 380px) {
-  .page-content { padding: 16px 12px 80px; }
-  .pricing-grid { grid-template-columns: 1fr !important; }
-  .bottom-tab { font-size: 9px; }
-  .brand-logo img { height: 36px; }
-}
-
-
 </style>
 </head>
 <body>
@@ -622,48 +23,45 @@ button { cursor: pointer; font-family: inherit; }
 <header class="site-header">
 <div class="header-inner">
   <div class="header-top">
-    <div class="brand-logo">
-      <img src="cbl-directory-logo.svg" alt="CBL Directory" height="64">
-    </div>
+    <a href="https://citybucketlist.com" class="brand-logo">
+      <img src="cbl-logo-horizontal.jpg" alt="City Bucket List">
+      <div>
+        <div class="brand-logo-text"><span class="gold">Directory</span></div>
+        <div class="brand-logo-sub">citybucketlist.com</div>
+      </div>
+    </a>
     <div class="header-right">
-      <a href="https://app.citybucketlist.com" class="home-link">
-        HOME <span style="color:var(--gold);font-size:24px;">▶</span>
+      <a href="https://citybucketlist.com" class="home-link">
+        <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Main Site
       </a>
     </div>
   </div>
 </div>
-  <nav class="nav-tabs">
-    <a href="businesses.html" class="nav-tab">
-      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Local Businesses
-    </a>
-    <a href="travel.html" class="nav-tab">
-      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-      Travel Deals
-    </a>
-    <a href="partners.html" class="nav-tab">
-      <img src="handshake.png" alt="" style="width:28px;height:28px;object-fit:contain"> Partners &amp; Affiliates
-    </a>
-    <a href="index.html" class="nav-tab active">
-      <svg class="icon-svg gold" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      Local Classifieds
-    </a>
-    <a href="shopping.html" class="nav-tab">
-      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-      Shopping & Offers
-    </a>
-  </nav>
+<nav class="nav-tabs">
+  <a href="businesses.html" class="nav-tab">
+    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Local Businesses
+  </a>
+  <a href="index.html" class="nav-tab active">
+    <svg class="icon-svg gold" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Classifieds
+  </a>
+  <a href="post.html" class="nav-tab">
+    <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Post a Listing
+  </a>
+</nav>
 </header>
 
 <!-- ===== PAGE CONTENT ===== -->
 <div class="page-content">
 
   <!-- Title -->
+  <div class="page-eyebrow">buy · sell · trade locally</div>
   <div class="page-title-row">
-    <div>
-      <h1 class="page-title">Local <span class="accent">Classifieds</span></h1>
-    </div>
-    <a href="post.html" class="btn-outline-gold" style="text-decoration:none">
+    <h1 class="page-title">Local <span class="accent">Classifieds</span></h1>
+    <a href="post.html" class="btn-outline-gold">
       <svg class="icon-svg small" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       Post a Listing
     </a>
@@ -681,7 +79,7 @@ button { cursor: pointer; font-family: inherit; }
     </button>
   </div>
 
-  <!-- Category Pills (white line icons) -->
+  <!-- Category Pills -->
   <div class="cat-pills">
     <button class="cat-pill active">All</button>
     <button class="cat-pill">
@@ -718,56 +116,57 @@ button { cursor: pointer; font-family: inherit; }
     </button>
   </div>
 
-  <!-- Listings Container - populated by JS -->
+  <!-- Listings Container -->
   <div id="listings-container">
     <div class="empty-state" id="empty-state">
-      <svg class="icon-svg" viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--text-dim);margin-bottom:16px"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <h3 style="margin-bottom:8px;">No listings yet</h3>
-      <p style="color:var(--text-dim);margin-bottom:20px;">Be the first to post in your area!</p>
-      <a href="post.html" class="btn-outline-gold" style="text-decoration:none;display:inline-flex;">
+      <svg viewBox="0 0 24 24" style="width:48px;height:48px;margin-bottom:16px">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <h3>No listings yet</h3>
+      <p>Be the first to post in your area!</p>
+      <a href="post.html" class="btn-outline-gold">
         <svg class="icon-svg small" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Post a Listing
       </a>
     </div>
-    
-    <!-- Featured listings will be injected here -->
+
+    <!-- Featured listings (injected by JS) -->
     <div id="featured-section" style="display:none;">
       <div class="section-label">
-        <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        FEATURED & PREMIUM LISTINGS
+        <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Featured &amp; Premium Listings
       </div>
       <div class="featured-grid" id="featured-grid"></div>
     </div>
-    
-    <!-- Basic listings will be injected here -->
+
+    <!-- Basic listings (injected by JS) -->
     <div id="basic-section" style="display:none;">
-      <div class="basic-label">
-        <svg class="icon-svg small" viewBox="0 0 24 24" style="stroke:var(--text-dim)"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        ALL LISTINGS
-      </div>
+      <div class="basic-label">All Listings</div>
       <div id="basic-grid"></div>
     </div>
   </div>
 
   <!-- Ride Banner -->
   <div class="ride-banner">
-    <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold);flex-shrink:0"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    <svg class="icon-svg" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
     <div class="ride-banner-text">
       <h4>Need a ride to pick up your purchase?</h4>
       <p>Book a CBL ride — safe, tracked meetups for classified transactions</p>
     </div>
-    <button class="btn-ride-banner">Book a Pickup Ride</button>
+    <a href="https://app.citybucketlist.com" class="btn-ride-banner">Book a Pickup Ride</a>
   </div>
 
   <!-- Pricing Section -->
   <div class="pricing-section">
+    <div class="page-eyebrow" style="justify-content:center;margin-bottom:12px;">listing tiers</div>
     <h2>Boost Your <span style="color:var(--gold)">Listing</span></h2>
     <p class="subtitle">Free listings work — but upgraded listings sell faster</p>
 
     <div class="pricing-grid">
       <div class="pricing-card">
         <div class="pricing-icon">
-          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>
         <h3>Basic</h3>
         <div class="pricing-amount">Free</div>
@@ -780,12 +179,12 @@ button { cursor: pointer; font-family: inherit; }
           <li class="no">No badges</li>
           <li class="no">Standard placement</li>
         </ul>
-        <button class="btn-pricing free">Post Free Ad</button>
+        <a href="post.html" class="btn-pricing free">Post Free Ad</a>
       </div>
 
       <div class="pricing-card">
         <div class="pricing-icon">
-          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
         </div>
         <h3>Photo Boost</h3>
         <div class="pricing-amount">$2.99</div>
@@ -798,13 +197,13 @@ button { cursor: pointer; font-family: inherit; }
           <li class="no">No featured badge</li>
           <li class="no">Standard placement</li>
         </ul>
-        <button class="btn-pricing paid">Add Photos</button>
+        <a href="post.html" class="btn-pricing paid">Add Photos</a>
       </div>
 
       <div class="pricing-card popular">
         <div class="popular-badge">MOST POPULAR</div>
         <div class="pricing-icon">
-          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <h3>Featured</h3>
         <div class="pricing-amount">$4.99</div>
@@ -817,12 +216,12 @@ button { cursor: pointer; font-family: inherit; }
           <li>Gold border highlight</li>
           <li>View counter</li>
         </ul>
-        <button class="btn-pricing paid">Go Featured</button>
+        <a href="post.html" class="btn-pricing paid">Go Featured</a>
       </div>
 
       <div class="pricing-card">
         <div class="pricing-icon">
-          <svg class="icon-svg" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--gold)"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
         </div>
         <h3>Business Pro</h3>
         <div class="pricing-amount">$29.99</div>
@@ -835,20 +234,27 @@ button { cursor: pointer; font-family: inherit; }
           <li>Analytics dashboard</li>
           <li>Priority support</li>
         </ul>
-        <button class="btn-pricing paid">Go Pro</button>
+        <a href="post.html" class="btn-pricing paid">Go Pro</a>
       </div>
     </div>
   </div>
 
 </div>
 
-
+<!-- ===== MOBILE BOTTOM NAV ===== -->
 <nav class="mobile-bottom-nav">
-  <a href="businesses.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Businesses</span></a>
-  <a href="travel.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Travel</span></a>
-  <a href="partners.html" class="bottom-tab"><img src="handshake.png" alt=""><span>Partners</span></a>
-  <a href="index.html" class="bottom-tab active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Classifieds</span></a>
-  <a href="shopping.html" class="bottom-tab"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Shopping</span></a>
+  <a href="businesses.html" class="bottom-tab">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span class="bottom-label">Businesses</span>
+  </a>
+  <a href="index.html" class="bottom-tab active">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span class="bottom-label">Classifieds</span>
+  </a>
+  <a href="post.html" class="bottom-tab">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span class="bottom-label">Post</span>
+  </a>
 </nav>
 
 <script src="supabase.js"></script>
@@ -865,7 +271,6 @@ button { cursor: pointer; font-family: inherit; }
     `);
   }
 
-  // Load listings from database
   try {
     const listings = await db.get('directory_listings', {
       select: '*',
@@ -874,14 +279,13 @@ button { cursor: pointer; font-family: inherit; }
       limit: 50,
     });
 
-    const emptyState = document.getElementById('empty-state');
+    const emptyState   = document.getElementById('empty-state');
     const featuredSection = document.getElementById('featured-section');
-    const basicSection = document.getElementById('basic-section');
-    const featuredGrid = document.getElementById('featured-grid');
-    const basicGrid = document.getElementById('basic-grid');
+    const basicSection    = document.getElementById('basic-section');
+    const featuredGrid    = document.getElementById('featured-grid');
+    const basicGrid       = document.getElementById('basic-grid');
 
     if (!listings || listings.length === 0) {
-      // Show empty state
       emptyState.style.display = 'flex';
       emptyState.style.flexDirection = 'column';
       emptyState.style.alignItems = 'center';
@@ -891,25 +295,21 @@ button { cursor: pointer; font-family: inherit; }
       return;
     }
 
-    // Hide empty state, show listings
     emptyState.style.display = 'none';
-    
+
     const featured = listings.filter(l => l.featured || (l.tier && l.tier !== 'basic'));
-    const basic = listings.filter(l => !l.featured && (!l.tier || l.tier === 'basic'));
+    const basic    = listings.filter(l => !l.featured && (!l.tier || l.tier === 'basic'));
 
     if (featured.length > 0) {
       featuredSection.style.display = 'block';
       featuredGrid.innerHTML = featured.map(render.listingCard).join('');
     }
-    
     if (basic.length > 0) {
       basicSection.style.display = 'block';
       basicGrid.innerHTML = basic.map(render.listingCard).join('');
     }
-
   } catch (err) {
     console.warn('Could not load listings:', err.message);
-    // Show empty state on error
     document.getElementById('empty-state').style.display = 'flex';
   }
 })();
