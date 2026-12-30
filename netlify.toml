@@ -1,0 +1,109 @@
+# directory.citybucketlist.com is retired (Dec 30, 2026). Every page here now
+# sends visitors to the directory on the main site, citybucketlist.com/directory,
+# and the old pages' addresses go to the closest page there.
+#
+# Why: these pages read CBL-Rides with select=* and ask for whole rows back on
+# post, which stops working once listing poster emails become server-only
+# (That1kid333/citybucketlist.com, migration 20261228170000). They also put
+# member-written listing and business text into the page unescaped.
+#
+# Temporary (302) on purpose, so no browser keeps it for good. To bring the old
+# pages back, delete this file or revert its commit and let Netlify redeploy.
+# The old pages stay in the repo untouched.
+#
+# force = true on the page rules because the old pages still exist as files, and
+# Netlify serves a file before a redirect unless forced. Images, logos and the
+# stylesheet are not forced, so anything that embeds them keeps working.
+
+# Classifieds home, including index.html?posted=1 after the old post form.
+[[redirects]]
+  from = "/"
+  to = "https://citybucketlist.com/directory"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/index"
+  to = "https://citybucketlist.com/directory"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/index.html"
+  to = "https://citybucketlist.com/directory"
+  status = 302
+  force = true
+
+# Posting now happens from the Post button on the main directory.
+[[redirects]]
+  from = "/post"
+  to = "https://citybucketlist.com/directory"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/post.html"
+  to = "https://citybucketlist.com/directory"
+  status = 302
+  force = true
+
+# Local businesses, shopping and business profiles: the main directory's
+# Shopping section lists partner businesses. Profiles were addressed by id and
+# partner pages on the main site are addressed by code, so a profile link lands
+# on the list.
+[[redirects]]
+  from = "/businesses"
+  to = "https://citybucketlist.com/directory?section=SHOP"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/businesses.html"
+  to = "https://citybucketlist.com/directory?section=SHOP"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/shopping"
+  to = "https://citybucketlist.com/directory?section=SHOP"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/shopping.html"
+  to = "https://citybucketlist.com/directory?section=SHOP"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/profile"
+  to = "https://citybucketlist.com/directory?section=SHOP"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/profile.html"
+  to = "https://citybucketlist.com/directory?section=SHOP"
+  status = 302
+  force = true
+
+# These two pages already forwarded to the main site; same places, now without
+# loading a page first.
+[[redirects]]
+  from = "/partners"
+  to = "https://citybucketlist.com/affiliates"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/partners.html"
+  to = "https://citybucketlist.com/affiliates"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/travel"
+  to = "https://citybucketlist.com/travels"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/travel.html"
+  to = "https://citybucketlist.com/travels"
+  status = 302
+  force = true
+
+# Anything else that is not a file here.
+[[redirects]]
+  from = "/*"
+  to = "https://citybucketlist.com/directory"
+  status = 302
